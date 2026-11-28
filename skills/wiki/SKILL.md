@@ -15,6 +15,7 @@ _in/          files and research waiting to be digested
 _src/         digested originals and notes, dated; never edited
 _ref/         references, one per subject
 _log.md       one line per event
+_issues/      pending items, only in a project without GitHub
 ```
 
 ## Before any action
@@ -22,6 +23,7 @@ _log.md       one line per event
 1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked once the user answers.
 2. Read the block. Its language line gives the wiki's language: write every file and talk to the user in it, even when a source arrives in another language.
 3. Read the references the action will touch.
+4. If `_issues/` has open items, `git remote -v` shows GitHub and `_log.md` has no `_issues/ → GitHub` line, offer to move them (`references/pending.md`, Moving to GitHub).
 
 ## Actions
 
@@ -31,6 +33,7 @@ _log.md       one line per event
 | save something said in the conversation ("salva isso") | `references/save.md` |
 | digest the files in `_in/` ("digere os arquivos") | `references/digest.md` |
 | check the whole wiki ("checa o wiki") | `references/check.md` |
+| note a pending item ("anota aí que falta o exame") | `references/pending.md` |
 
 For any other action, say it isn't available yet and offer to save what matters from the conversation instead.
 
