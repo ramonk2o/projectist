@@ -11,3 +11,4 @@ applied to how the skills behave.
 ### Added
 
 - wiki: new skill. It creates the wiki (the `_in/`, `_src/` and `_ref/` folders, `_log.md` and a block in CLAUDE.md with an opening, a core, a trigger index and an instruction to offer saving), and saves what was said in a conversation ("salva isso") into a reference by subject, with a dated note as its source.
+- wiki: digests the files dropped in `_in/` ("digere os arquivos") into references by subject, moves each original to `_src/` with the date, asks about contradictions and offers to note what the material cites but the wiki lacks.
