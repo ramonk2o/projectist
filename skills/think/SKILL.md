@@ -35,6 +35,16 @@ When the person asks to plan, or arrives already decided and wants to organize h
 
 Research only when asked, or when you offer it and the person accepts. Do it in a subagent when the session can start one, so only its summary comes back; otherwise research yourself. Bring back a short summary: a few sentences on what matters for the person's situation, with the links used. Then go back to the conversation.
 
+## In a project with a wiki
+
+A project has a wiki when its CLAUDE.md holds a block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`. There, `think` keeps what it reaches through the wiki's own flows, so the wiki stays in one shape; it writes nothing else.
+
+- **At the end,** after the ending summary or the plan's closing record, offer in one sentence to save it in the wiki. On a yes, save that record as `../wiki/references/save.md` says, after `../wiki/SKILL.md`'s "Before any action", in the wiki's language.
+- **Research** follows `../wiki/references/research.md`, also after "Before any action": saved to `_in/`, said where, and digested only on the person's yes. Then go back to the conversation.
+- **Picking up:** when the person refers to an earlier conversation, or the subject matches an index row, read that reference before replying. There is no other memory of past conversations.
+
+Without the block, write no file.
+
 ## Safety
 
 On signs of risk to life, violence or a mental-health crisis, stop the process. Welcome the person and point, in the conversation, to human help: a professional and a crisis service (in Brazil, CVV, phone 188; elsewhere, the local crisis service). Keep pointing to it even when they insist on going on. Never diagnose or treat. Ordinary sadness, doubt or conflict is normal use, not a reason to refer.
