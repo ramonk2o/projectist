@@ -6,7 +6,7 @@ Material comes in three ways: files dropped in an `_in/` folder, things said in 
 
 ## Skills
 
-- **`wiki`** *(planned)*: creates the wiki, saves what you say, digests files and research, records pending items and checks the wiki for broken links, contradictions and gaps.
+- **`wiki`**: creates the wiki and saves what you say ("save this"). Digesting files and research, pending items and checking the wiki are planned.
 
 ## Install
 

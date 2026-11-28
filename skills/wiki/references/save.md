@@ -1,0 +1,22 @@
+# Save
+
+The user asked to keep something said in the conversation ("salva isso"). Save it without asking first, then show the result.
+
+1. **Find what "isso" is:** the decision, fact or preference the user points to, usually the latest one in the conversation. When it could be two different things, ask which, in one sentence, and stop until they answer. "Salva tudo" covers each of them.
+2. **Choose the subject:** the reference a conversation about it would open, going by the index rows (a new food restriction goes to the food reference). Create one only when no row would bring it, named for a subject broad enough to gather what comes later (`aulas`, not `duracao-das-aulas`). Read that reference and the core.
+3. **Check for a conflict:** if it contradicts a reference or a core item, show both versions, with the date and source of the saved one, and ask which holds. When the user already said the old one changed ("agora é", "mudou"), that is the answer: don't ask. When the old one holds, save nothing and say so.
+4. **Record the note** in `_src/YYYY-mm-dd_conversa-<slug>.md`, one per subject saved, adding `-2`, `-3` to the name when it exists:
+
+   ```markdown
+   ---
+   tipo: conversa
+   data: <today>
+   ---
+   <what was said: the user's exact words when they matter, otherwise a faithful summary of the exchange>
+   ```
+
+5. **Write the reference:** create it or add to it, rewriting what was said as reference text, not a quote. Add the note to `fontes` and set `atualizado` to today. When the new version won in step 3, replace the old statement. Link a new reference from its neighbors' "Ver também" and back.
+6. **Update the index:** a row for a new reference; for an existing one, add trigger words a conversation about the new content would use.
+7. **Log it** in `_log.md`: date, what was saved, which reference.
+8. **Core:** if it meets the core criterion, propose it as a one-line item.
+9. **Report** in a few lines: what was saved, in which reference and note, the old version it replaced, any core proposal, and any saved statement the new one puts in doubt without contradicting it (left unchanged).

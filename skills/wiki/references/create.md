@@ -1,0 +1,11 @@
+# Create the wiki
+
+1. When another action brought you here, say first that the project has no wiki yet and you'll create one. Ask, in one sentence and in the language the user is writing in, what the project is about. When CLAUDE.md or the conversation already says it, propose that as the opening and ask for a yes or a correction. The answer's language becomes the wiki's language, kept from then on.
+2. Create `_in/`, `_src/` and `_ref/`, and `_log.md` with its first line (`- <today>: wiki criado.`, in the wiki's language).
+3. Fill the block template: `../assets/block.pt-BR.md` for a wiki in Portuguese, otherwise `../assets/block.md` with its headings, table header and last paragraph translated into the wiki's language.
+   - `LANGUAGE`: the wiki's language as a tag (`pt-BR`, `en`);
+   - `OPENING`: one or two sentences on what the project is, from the answer.
+
+   Keep the two markers, the format of the language line, `YYYY-mm-dd` and the order of the sections. The core and the index start empty.
+4. Add the block at the end of the project's CLAUDE.md, after a blank line, or create CLAUDE.md with only the block.
+5. Tell the user what you created, in a short list, and how the wiki grows: "salva isso" in a conversation.
