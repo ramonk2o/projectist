@@ -1,7 +1,7 @@
 {
   "name": "projectist",
   "version": "0.1.0",
-  "description": "Keeps any project's context in short reference files, indexed in CLAUDE.md, that Claude reads only when needed.",
+  "description": "Keeps any project's context in short reference files, indexed in CLAUDE.md, that Claude reads only when needed, and helps think a situation through.",
   "author": {
     "name": "Ramon K.",
     "email": "contato@ramonk.com"
