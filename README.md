@@ -1,46 +1,132 @@
 # projectist
 
-Keeps the context of any kind of project (health, classes, research, creative work) in short reference files, one per subject, indexed in the project's CLAUDE.md, so Claude reads each one only when a conversation needs it. Conversations inside the project get richer without bloating the context.
+**Give Claude a memory for your project, and someone to think things through with.**
 
-Material comes in three ways: files dropped in an `_in/` folder, things said in conversation ("save this"), and web research. Everything is digested into references by subject.
+projectist is a plugin for [Claude Code](https://claude.com/claude-code). It works on any kind of project, not just code: your health, a class you teach, a research topic, a book, a move abroad, a small business.
 
-It also helps you think a situation through, on any subject, in a conversation that listens more than it asks and plans only when there is something to do.
+It does two things:
 
-## Skills
+- 📚 **`wiki`** keeps what matters about the project in short notes, one per subject, so Claude remembers it next time without rereading everything.
+- 🧭 **`think`** helps you think a situation through in a calm conversation that listens more than it talks, and makes a plan with you only when there's something to do.
 
-- **`wiki`**: one skill for the whole wiki:
-  - creates it;
-  - saves what you say ("save this");
-  - digests the files you drop in `_in/`, then checks the references it changed with a script;
-  - researches on the web in a separate agent and saves the result to `_in/`, digested only when you say so;
-  - notes pending items, as GitHub issues or, without GitHub, files in `_issues/`;
-  - checks the whole wiki on request ("check the wiki"), with the script and an agent that reads only the wiki.
-- **`think`**: helps you think something through ("I need to think about…", `/projectist:think`):
-  - reflects back what it understood, asks one thing at a time, and gently offers another angle;
-  - offers no solution or plan unless asked, and offers to stop once something is clear, decided or accepted;
-  - when there is something to do and you want to, plans with you in short rounds of decisions, each with a recommendation and its reason ("ok" accepts them all), shaped to the situation: a next step, a plan, or small experiments to try;
-  - researches only when asked or when you accept its offer;
-  - in a project with a wiki, offers at the end to save what became clear, decided or planned, and saves its research to `_in/`, as the `wiki` skill does;
-  - on signs of risk to life, stops and points to human help (in Brazil, CVV, 188). It doesn't diagnose or treat.
+## Why
 
-## Agents
+Long conversations get messy. You explain the same background again, paste the same files again, and Claude either forgets things or gets slow and expensive carrying everything around.
 
-- **`wiki-checker`**: reads only the wiki, without the conversation, and proposes fixes for contradictions, leftovers, subjects to merge or split, and gaps. Started by the `wiki` skill's full check.
+projectist fixes that the way a good notebook does. Each subject gets its own short page. A table of contents in the project's `CLAUDE.md` (the file Claude reads at the start of every conversation) tells Claude which page to open for what. So Claude reads your notes on blood tests when you talk about blood tests, and leaves them closed when you talk about lunch.
 
 ## Install
+
+In Claude Code:
 
 ```
 /plugin marketplace add ramonk2o/projectist
 /plugin install projectist@projectist
 ```
 
+Then open the folder of a project and just talk. You don't need to learn any commands.
+
+## The wiki
+
+### Start one
+
+Open your project's folder and ask:
+
+> Create a wiki for this project.
+
+Claude asks, in one sentence, what the project is about, and sets up a few folders:
+
+```
+CLAUDE.md     the table of contents (projectist only touches its own block)
+_in/          drop files here to be digested
+_src/         the originals, kept as they came, dated
+_ref/         the notes, one per subject
+_log.md       a diary of what changed, one line per event
+```
+
+The wiki speaks your language: it's written in whatever language you answered in.
+
+### Feed it
+
+Material comes in three ways:
+
+| You... | Claude... |
+|---|---|
+| drop files in `_in/` (PDFs, notes, transcripts) and say **"digest the files"** | reads them, files what matters under the right subjects, and moves the originals to `_src/` |
+| say **"save this"** during a conversation | saves the decision, fact or preference you just talked about |
+| ask **"research…"** | searches the web separately, leaves the result in `_in/`, and digests it only when you say so |
+
+Every note points back to where each fact came from. When a new source disagrees with an old one, Claude shows you both and asks which is right, instead of quietly overwriting.
+
+### Keep it tidy
+
+- **"note that the exam is missing"** keeps a pending item, as a GitHub issue if the project uses GitHub, or as a small file in `_issues/` if not.
+- **"check the wiki"** runs a full check: a script looks for broken links and missing pieces, and a separate reviewer that reads only the wiki (not your conversation) suggests what to merge, split, fix or fill in.
+
+### What a note looks like
+
+```markdown
+---
+atualizado: 2026-11-27
+fontes: [_src/2026-11-20_blood-test.pdf, _src/2026-11-27_chat-vitamin-d.md]
+---
+# Vitamin D
+
+- Last result: 22 ng/mL (Nov 20, 2026), below the ideal range.
+- Decision: retest in March, after three months of supplements, because the doctor wants to see the trend first.
+
+Ver também: [Exams](exams.md)
+```
+
+And its line in the table of contents, written as the words a conversation would use:
+
+```markdown
+| vitamin D, sun, supplements | [vitamin-d.md](_ref/vitamin-d.md) |
+```
+
+## Think
+
+Sometimes you don't need an answer, you need to get your head straight. Start with something like:
+
+> I need to think about whether to take this job offer.
+
+or call it directly with `/projectist:think`.
+
+What to expect:
+
+- It **reflects back** what it understood and asks **one question at a time**.
+- It **doesn't jump to advice**. It may gently offer another way to look at things, and offers to stop once something becomes clear, decided or accepted.
+- **When there's something to do** and you want to, it plans with you in short rounds of decisions. Each comes with a recommendation and its reason, and a plain **"ok"** accepts them all. The plan fits the situation: a single next step, a fuller plan, or small experiments to try.
+- It **researches only when you ask**, or when you accept its offer.
+- **In a project with a wiki**, it offers at the end to save what became clear, decided or planned, so next time you pick up where you left off.
+
+`think` is not a therapist. On signs of risk to life, it stops and points you to human help (in Brazil, CVV at 188). It doesn't diagnose or treat.
+
+## An example
+
+Ana keeps a folder for her health. A month in, it looks like this:
+
+```
+health/
+├── CLAUDE.md
+├── _in/
+├── _src/   2026-11-20_blood-test.pdf, 2026-11-27_chat-vitamin-d.md, …
+├── _ref/   exams.md, vitamin-d.md, sleep.md, food.md
+└── _log.md
+```
+
+1. **She gets new test results**, drops the PDF in `_in/` and says *"digest the files"*. Claude updates `exams.md` and `vitamin-d.md`, notices the iron result is new and starts `iron.md`, and adds a line to the log.
+2. **A week later she asks** *"what should I eat this week?"*. Claude opens `food.md` and `iron.md`, because the table of contents says so, and suggests meals that fit what's already known. It never opens `sleep.md`.
+3. **She's unsure** whether to see a specialist. She says *"help me think this through"*. `think` asks what's weighing on her, she realizes the real worry is cost, and they agree on one small step: call her insurance first. Claude offers to save that, and she says yes.
+4. **Next month**, in a brand new conversation, Claude already knows about the iron, the plan to call the insurance, and why.
+
 ## How it's built
 
-The plugin is maintained with sensei. Its rules are in [docs/principles.md](docs/principles.md), and the work planned is in the [issues](https://github.com/ramonk2o/projectist/issues).
+The plugin is maintained with [sensei](https://github.com/ramonk2o/sensei). Its rules are in [docs/principles.md](docs/principles.md), and the planned work is in the [issues](https://github.com/ramonk2o/projectist/issues). Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## Contributing
 
-Open an issue with what you asked, what the skill did and what it should have done.
+Found a case where a skill did the wrong thing? Open an issue with what you asked, what the skill did, and what it should have done.
 
 ## License
 
