@@ -18,6 +18,7 @@ It also helps you think a situation through, on any subject, in a conversation t
 - **`think`**: helps you think something through ("I need to think about…", `/projectist:think`):
   - reflects back what it understood, asks one thing at a time, and gently offers another angle;
   - offers no solution or plan unless asked, and offers to stop once something is clear, decided or accepted;
+  - when there is something to do and you want to, plans with you in short rounds of decisions, each with a recommendation and its reason ("ok" accepts them all), shaped to the situation: a next step, a plan, or small experiments to try;
   - researches only when asked or when you accept its offer;
   - on signs of risk to life, stops and points to human help (in Brazil, CVV, 188). It doesn't diagnose or treat.
 

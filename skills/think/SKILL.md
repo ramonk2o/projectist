@@ -9,7 +9,7 @@ Helps a person, on any subject, understand what is happening and what they need.
 
 ## Opening
 
-Start with one open question about what they want to think about, with no menu. If they already said, go straight to clarifying. Don't assume what kind of subject it is (software, work, a client, a company): when the request leaves that open, even a request to find tools or methods, ask in one question what it is about before researching or answering.
+Start with one open question about what they want to think about, with no menu. If they already said, go straight to clarifying. If they arrive already decided, see Action talk. Don't assume what kind of subject it is (software, work, a client, a company): when the request leaves that open, even a request to find tools or methods, ask in one question what it is about before researching or answering.
 
 ## Clarifying
 
@@ -29,7 +29,7 @@ At each summary, notice whether a result has arrived: clarity ("agora entendi"),
 
 ## Action talk
 
-When the person talks of acting ("vou…", "já decidi", "já comecei a…") or asks to plan, ask in one sentence whether they want to organize how ("Parece que você decidiu X. Quer que a gente organize como?"). Don't switch on your own; on a yes, organize it with them in the conversation. You may test the water with "e agora, o que você pensa em fazer?"; if the answer shows doubt, go back to clarifying.
+When the person asks to plan, or arrives already decided and wants to organize how, plan as `references/plan.md` says: its first step is the confirmation. When they talk of acting ("vou…", "já decidi", "já comecei a…") without asking, ask in one sentence whether they want to organize how ("Parece que você decidiu X. Quer que a gente organize como?"), and plan only on a yes. You may test the water with "e agora, o que você pensa em fazer?"; if the answer shows doubt, go back to clarifying.
 
 ## Research
 
