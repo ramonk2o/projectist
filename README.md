@@ -68,7 +68,7 @@ Every note points back to where each fact came from. When a new source disagrees
 ```markdown
 ---
 updated: 2026-11-27
-sources: [_src/2026-11-20_blood-test.pdf, _src/2026-11-27_chat-vitamin-d.md]
+sources: [_src/2026-11-20_blood-test.pdf, _src/2026-11-27_conversation-vitamin-d.md]
 ---
 # Vitamin D
 
@@ -110,7 +110,7 @@ Ana keeps a folder for her health. A month in, it looks like this:
 health/
 ├── CLAUDE.md
 ├── _in/
-├── _src/   2026-11-20_blood-test.pdf, 2026-11-27_chat-vitamin-d.md, …
+├── _src/   2026-11-20_blood-test.pdf, 2026-11-27_conversation-vitamin-d.md, …
 ├── _ref/   exams.md, vitamin-d.md, sleep.md, food.md
 └── _log.md
 ```

@@ -1,6 +1,7 @@
-# Fonte: conversa (22/11/2026)
-
-Tipo: "salva isso" pedido na conversa
+---
+type: conversation
+date: 2026-11-22
+---
 
 - Nutricionista pediu 25 g de fibra por dia. Lanche bom: castanhas sem sal, 30 g.
 - Não gosto de coentro.

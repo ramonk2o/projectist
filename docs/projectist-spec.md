@@ -81,7 +81,7 @@ Exemplo de bloco preenchido:
 ```markdown
 ---
 updated: 2026-11-27
-sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_pesquisa-vitamina-d.md]
+sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_research-vitamina-d.md]
 ---
 # Vitamina D
 
@@ -100,7 +100,7 @@ See also: [Exames](exames.md)
 ### Fonte (`_src/YYYY-mm-dd_nome.ext`)
 
 - Original digerido, movido de `_in/`, com a data no nome. **Nunca é editado.**
-- Uma nota registrada da conversa ou uma pesquisa também vira fonte, em Markdown, com o tipo ("conversa", "pesquisa"), a data e, numa pesquisa, os links.
+- Uma nota registrada da conversa ou uma pesquisa também vira fonte, em Markdown, com o tipo (`conversation`, `research`), a data e, numa pesquisa, a pergunta e os links. O prefixo do nome (`conversation-`, `research-`), as chaves e os valores ficam sempre em inglês, como os campos das referências (antes eram `conversa`, `pesquisa`, `tipo`, `data` e `pergunta`).
 
 ### Diário (`_log.md`)
 
@@ -118,14 +118,15 @@ Espelha uma issue do GitHub, com uma pendência por arquivo:
 ```markdown
 ---
 title: Adicionar os exames
-status: aberta
-criada: 2026-11-28
+status: open
+created: 2026-11-28
 ---
 O usuário pediu para adicionar os exames depois. ...
 ```
 
 - Numeração sequencial, sem reaproveitar números.
-- Quando é resolvida, ela **continua lá**, com `status: fechada` e a data de fechamento, como uma issue fechada.
+- Quando é resolvida, ela **continua lá**, com `status: closed` e `closed: <data>`, como uma issue fechada.
+- Chaves e valores sempre em inglês, em qualquer idioma do wiki (antes eram `status: aberta`/`fechada` e `criada`).
 
 ## 6. Ações da skill
 
