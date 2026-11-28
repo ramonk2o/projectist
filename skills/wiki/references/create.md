@@ -2,7 +2,7 @@
 
 1. Ask, in one sentence and in the language the user is writing in, what the project is about. When CLAUDE.md or the conversation already says it, propose that as the opening and ask for a yes or a correction. The answer's language becomes the wiki's language, kept from then on.
 2. Create `_in/`, `_src/` and `_ref/`, and `_log.md` with its first line (`- 2026-11-28: wiki criado.`, in the wiki's language).
-3. Fill `assets/block.md`:
+3. Fill `../assets/block.md`:
    - `LANGUAGE`: the wiki's language as a tag (`pt-BR`, `en`);
    - `OPENING`: one or two sentences on what the project is, from the answer;
    - the headings, the table header and the last paragraph, in the wiki's language. In Portuguese:
