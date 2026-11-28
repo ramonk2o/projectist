@@ -10,7 +10,7 @@ The user asked to keep something said in the conversation ("salva isso"). Save i
    ```markdown
    ---
    tipo: conversa
-   data: 2026-11-28
+   data: <today>
    ---
    <what was said: the user's exact words when they matter, otherwise a faithful summary of the exchange>
    ```

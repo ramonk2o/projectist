@@ -17,11 +17,9 @@ _ref/         references, one per subject
 _log.md       one line per event
 ```
 
-Work outputs the user asks for (texts, classes, presentations) go at the project root as `YYYY-mm-dd_name` and never enter the index.
-
 ## Before any action
 
-1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked.
+1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked once the user answers.
 2. Read the block. Its language line gives the wiki's language: write every file and talk to the user in it, even when a source arrives in another language.
 3. Read the references the action will touch.
 
@@ -32,11 +30,13 @@ Work outputs the user asks for (texts, classes, presentations) go at the project
 | create the wiki | `references/create.md` |
 | save something said in the conversation ("salva isso") | `references/save.md` |
 
+For any other action, say it isn't available yet and offer to save what matters from the conversation instead.
+
 ## Rules for every action
 
 - **Write only inside the block** in CLAUDE.md. Never change a line outside it.
 - **`_src/` only receives files.** Never edit or delete one there.
-- **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds. Never overwrite in silence.
+- **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence.
 - **Traceable:** every statement in a reference comes from a file listed in its `fontes`. Nothing from memory or general knowledge.
 - **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted). One line each, at most 10 items. It enters only on the user's yes; log it.
 - **Size:** a reference has at most 120 lines. When an addition would pass that, split it into two subjects and update the index.
