@@ -1,0 +1,11 @@
+{
+  "name": "projectist",
+  "version": "0.1.0",
+  "description": "Keeps any project's context in short reference files, indexed in CLAUDE.md, that Claude reads only when needed.",
+  "author": {
+    "name": "Ramon K.",
+    "email": "contato@ramonk.com"
+  },
+  "repository": "https://github.com/ramonk2o/projectist",
+  "license": "MIT"
+}

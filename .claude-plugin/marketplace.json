@@ -1,0 +1,14 @@
+{
+  "name": "projectist",
+  "owner": {
+    "name": "Ramon K.",
+    "email": "contato@ramonk.com"
+  },
+  "plugins": [
+    {
+      "name": "projectist",
+      "source": "./",
+      "description": "Keeps any project's context in short reference files, indexed in CLAUDE.md, that Claude reads only when needed."
+    }
+  ]
+}
