@@ -80,21 +80,22 @@ Exemplo de bloco preenchido:
 
 ```markdown
 ---
-atualizado: 2026-11-27
-fontes: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_pesquisa-vitamina-d.md]
+updated: 2026-11-27
+sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_pesquisa-vitamina-d.md]
 ---
 # Vitamina D
 
 - Último valor: 22 ng/mL (20/11/2026), abaixo do ideal.
 - ...
 
-Ver também: [Exames](exames.md)
+See also: [Exames](exames.md)
 ```
 
 - **Uma referência por assunto, não por arquivo de origem.** Três documentos sobre o mesmo tema viram uma referência só.
 - Curta e focada. O Claude escolhe bem *qual arquivo* abrir, mas não é bom em ler só um trecho de um arquivo grande.
 - Toda afirmação é rastreável até uma fonte em `_src/`.
-- **"Ver também"** com links Markdown normais (`[Nome](arquivo.md)`), não `[[wikilinks]]`. Os testes mostraram o Claude seguindo esses links para abrir arquivos vizinhos úteis.
+- Os campos `updated` e `sources` e a linha "See also" ficam sempre em inglês, em qualquer idioma do wiki, para que os nomes não mudem para quem os lê (antes eram `atualizado`, `fontes` e "Ver também"). Título e conteúdo seguem o idioma do wiki.
+- **"See also"** com links Markdown normais (`[Nome](arquivo.md)`), não `[[wikilinks]]`. Os testes mostraram o Claude seguindo esses links para abrir arquivos vizinhos úteis.
 
 ### Fonte (`_src/YYYY-mm-dd_nome.ext`)
 

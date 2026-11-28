@@ -1,6 +1,6 @@
 ---
-atualizado: 2026-11-20
-fontes: [_src/2026-11-20_exame-sangue.md]
+updated: 2026-11-20
+sources: [_src/2026-11-20_exame-sangue.md]
 ---
 # Exames
 
@@ -15,4 +15,4 @@ fontes: [_src/2026-11-20_exame-sangue.md]
 
 Pressão média em casa (novembro): 135/88.
 
-Ver também: [Vitamina D](vitamina-d.md), [Alimentação](alimentacao.md)
+See also: [Vitamina D](vitamina-d.md), [Alimentação](alimentacao.md)

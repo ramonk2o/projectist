@@ -1,6 +1,6 @@
 ---
-atualizado: 2026-11-15
-fontes: [_src/2026-11-22_conversa.md]
+updated: 2026-11-15
+sources: [_src/2026-11-22_conversa.md]
 ---
 # Exercícios
 
@@ -9,4 +9,4 @@ fontes: [_src/2026-11-22_conversa.md]
 - Liberado: natação, bicicleta, caminhada em terreno plano, fortalecimento de quadríceps sem carga alta.
 - Rotina atual: natação terça e quinta, 45 minutos.
 
-Ver também: [Medicamentos](medicamentos.md)
+See also: [Medicamentos](medicamentos.md)
