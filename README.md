@@ -67,15 +67,15 @@ Every note points back to where each fact came from. When a new source disagrees
 
 ```markdown
 ---
-atualizado: 2026-11-27
-fontes: [_src/2026-11-20_blood-test.pdf, _src/2026-11-27_chat-vitamin-d.md]
+updated: 2026-11-27
+sources: [_src/2026-11-20_blood-test.pdf, _src/2026-11-27_chat-vitamin-d.md]
 ---
 # Vitamin D
 
 - Last result: 22 ng/mL (Nov 20, 2026), below the ideal range.
 - Decision: retest in March, after three months of supplements, because the doctor wants to see the trend first.
 
-Ver também: [Exams](exams.md)
+See also: [Exams](exams.md)
 ```
 
 And its line in the table of contents, written as the words a conversation would use:
