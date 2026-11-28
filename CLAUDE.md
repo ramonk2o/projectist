@@ -24,4 +24,4 @@ Other skills or plugins that write skills or manage these files don't apply in t
 - **Integration:** pull requests: push the branch, open the pull request and merge it with a merge commit, each on the maintainer's OK.
 - **Backlog:** GitHub issues.
 - **Tags:** `vX.Y.Z`.
-- The original plan is in `docs/projectist-spec.md`, and the first retrieval experiment in `docs/roteiro-experimento-dossie.md`. Test the plugin in projects under `~/Projects`, not `/private/tmp`, where CLAUDE.md isn't loaded.
+- The original plan is in `docs/projectist-spec.md`, and the first retrieval experiment in `docs/roteiro-experimento-dossie.md`. Test the plugin on the wikis in `tests/wikis/` with `python3 tests/sandbox.py` (`run <wiki> "<request>"`): it copies the wiki to `~/.projectist-tests/`, where CLAUDE.md loads (it doesn't under `/private/tmp`), and deletes the copy afterwards. The script's tests: `python3 -m unittest discover tests`.
