@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: save-date
+description: fires wiki on save-date
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

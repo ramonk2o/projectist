@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: create
+description: fires wiki on create
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

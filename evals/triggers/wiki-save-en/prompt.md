@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: save-en
+description: fires wiki on save-en
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: save-health
+description: fires wiki on save-health
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

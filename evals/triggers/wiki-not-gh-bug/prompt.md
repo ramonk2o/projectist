@@ -1,5 +1,5 @@
 ---
-description: does not fire wiki on: not-gh-bug
+description: does not fire wiki on not-gh-bug
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

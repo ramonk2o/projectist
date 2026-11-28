@@ -1,5 +1,5 @@
 ---
-description: does not fire wiki on: not-class
+description: does not fire wiki on not-class
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

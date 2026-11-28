@@ -1,5 +1,5 @@
 ---
-description: does not fire wiki on: not-memory
+description: does not fire wiki on not-memory
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

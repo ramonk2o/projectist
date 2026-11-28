@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: pending
+description: fires wiki on pending
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

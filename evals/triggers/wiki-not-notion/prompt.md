@@ -1,5 +1,5 @@
 ---
-description: does not fire wiki on: not-notion
+description: does not fire wiki on not-notion
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

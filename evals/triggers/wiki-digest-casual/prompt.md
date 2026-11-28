@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: digest-casual
+description: fires wiki on digest-casual
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

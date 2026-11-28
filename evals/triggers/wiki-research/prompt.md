@@ -1,5 +1,5 @@
 ---
-description: fires wiki on: research
+description: fires wiki on research
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]

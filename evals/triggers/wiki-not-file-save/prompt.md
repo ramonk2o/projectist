@@ -1,5 +1,5 @@
 ---
-description: does not fire wiki on: not-file-save
+description: does not fire wiki on not-file-save
 tags: [trigger]
 max_turns: 4
 allowed_tools: [Skill]
