@@ -40,8 +40,8 @@ Research only when asked, or when you offer it and the person accepts. Do it in 
 A project has a wiki when its CLAUDE.md holds a block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`. There, `think` keeps what it reaches through the wiki's own flows, so the wiki stays in one shape; it writes nothing else.
 
 - **At the end,** after the ending summary or the plan's closing record, offer in one sentence to save it in the wiki. On a yes, save that record as `../wiki/references/save.md` says, after `../wiki/SKILL.md`'s "Before any action", in the wiki's language.
-- **Research** follows `../wiki/references/research.md`: saved to `_in/`, and digested only on the person's yes.
-- **Picking up** an earlier conversation means reading what was saved, through the block's index.
+- **Research** follows `../wiki/references/research.md`, also after "Before any action": saved to `_in/`, said where, and digested only on the person's yes. Then go back to the conversation.
+- **Picking up:** when the person refers to an earlier conversation, or the subject matches an index row, read that reference before replying. There is no other memory of past conversations.
 
 Without the block, write no file.
 

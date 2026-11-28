@@ -17,4 +17,4 @@ The person said yes to organizing how, asked to plan, or arrived already decided
 
    The first round says how rounds work: "ok" accepts every recommendation, and a number says which one the person disagrees with. End each round saying they only need to answer what they disagree with. The next round builds on the answers. Stop when what is left is concrete enough to act on.
 4. **If it stalls** (doubt about the decision itself, "não sei se quero", answers that undo what was decided), say so in one sentence and go back to clarifying (SKILL.md). Planning isn't a one-way road.
-5. **Close** with a short record in the conversation: what was decided, the next step or the experiments, and when to look at it again if that fits. This record is the ending: don't offer to end again.
+5. **Close** with a short record in the conversation: what was decided, the next step or the experiments, and when to look at it again if that fits. This record is the ending: don't offer to end again (offering to save it in a wiki isn't an offer to end).
