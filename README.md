@@ -20,6 +20,7 @@ It also helps you think a situation through, on any subject, in a conversation t
   - offers no solution or plan unless asked, and offers to stop once something is clear, decided or accepted;
   - when there is something to do and you want to, plans with you in short rounds of decisions, each with a recommendation and its reason ("ok" accepts them all), shaped to the situation: a next step, a plan, or small experiments to try;
   - researches only when asked or when you accept its offer;
+  - in a project with a wiki, offers at the end to save what became clear, decided or planned, and saves its research to `_in/`, as the `wiki` skill does;
   - on signs of risk to life, stops and points to human help (in Brazil, CVV, 188). It doesn't diagnose or treat.
 
 ## Agents

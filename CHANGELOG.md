@@ -10,6 +10,7 @@ applied to how the skills behave.
 
 ### Added
 
+- think: in a project with a wiki, it offers at the end to save the summary or plan through the wiki's save flow, and its research lands in `_in/`, digested only on request. A later conversation picks up from what was saved. Without a wiki it writes no file.
 - think: plans when there is something to do. After a one-sentence confirmation, it settles decisions in numbered rounds of up to five, each with a recommendation and its reason ("ok" accepts them all), and shapes the result to the situation: a next step, a plan, small experiments, or stabilizing first. Someone already decided goes straight to the confirmation, and doubt takes it back to clarifying.
 - think: new skill. It helps anyone think a situation through, on any subject: it reflects more than it asks, one question at a time, tests the person's framing and offers another angle, gives no solution or plan unless asked, and offers to end with a short summary once a result arrives. On action talk it asks whether to organize how. It researches only when asked, and on signs of risk to life it stops and points to human help.
 - wiki: new skill. It creates the wiki (the `_in/`, `_src/` and `_ref/` folders, `_log.md` and a block in CLAUDE.md with an opening, a core, a trigger index and an instruction to offer saving), and saves what was said in a conversation ("salva isso") into a reference by subject, with a dated note as its source.
