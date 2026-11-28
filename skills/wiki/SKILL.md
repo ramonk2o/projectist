@@ -34,8 +34,7 @@ _issues/      pending items, only in a project without GitHub
 | digest the files in `_in/` ("digere os arquivos") | `references/digest.md` |
 | check the whole wiki ("checa o wiki") | `references/check.md` |
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
-
-For any other action, say it isn't available yet and offer to save what matters from the conversation instead.
+| research something for the project ("pesquisa…") | `references/research.md` |
 
 ## Rules for every action
 

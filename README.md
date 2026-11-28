@@ -6,7 +6,7 @@ Material comes in three ways: files dropped in an `_in/` folder, things said in 
 
 ## Skills
 
-- **`wiki`**: creates the wiki, saves what you say ("save this") and digests the files you drop in `_in/`, then checks the references it changed with a script, and checks the whole wiki on request ("check the wiki"), with the script and an agent that reads only the wiki, for contradictions, leftovers and gaps. It also notes pending items, as GitHub issues or, without GitHub, files in `_issues/`. Research is planned.
+- **`wiki`**: creates the wiki, saves what you say ("save this") and digests the files you drop in `_in/`, then checks the references it changed with a script, and checks the whole wiki on request ("check the wiki"), with the script and an agent that reads only the wiki, for contradictions, leftovers and gaps. It also notes pending items, as GitHub issues or, without GitHub, files in `_issues/`. Web research for the project is done in a separate agent and saved to `_in/`, digested only when you say so.
 
 ## Agents
 
