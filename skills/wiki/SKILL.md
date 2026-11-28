@@ -30,6 +30,7 @@ _log.md       one line per event
 | create the wiki | `references/create.md` |
 | save something said in the conversation ("salva isso") | `references/save.md` |
 | digest the files in `_in/` ("digere os arquivos") | `references/digest.md` |
+| check the whole wiki ("checa o wiki") | `references/check.md` |
 
 For any other action, say it isn't available yet and offer to save what matters from the conversation instead.
 
