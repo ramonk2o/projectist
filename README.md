@@ -6,7 +6,11 @@ Material comes in three ways: files dropped in an `_in/` folder, things said in 
 
 ## Skills
 
-- **`wiki`**: creates the wiki, saves what you say ("save this") and digests the files you drop in `_in/`, then checks the references it changed with a script. Research, pending items and checking the wiki are planned.
+- **`wiki`**: creates the wiki, saves what you say ("save this") and digests the files you drop in `_in/`, then checks the references it changed with a script, and checks the whole wiki on request ("check the wiki"), with the script and an agent that reads only the wiki, for contradictions, leftovers and gaps. Research and pending items are planned.
+
+## Agents
+
+- **`wiki-checker`**: reads only the wiki, without the conversation, and proposes fixes for contradictions, leftovers, subjects to merge or split, and gaps. Started by the `wiki` skill's full check.
 
 ## Install
 
