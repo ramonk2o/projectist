@@ -47,7 +47,7 @@ _issues/      pending items, only in a project without GitHub
 
 ## Formats
 
-Write every fixed name in English, whatever the wiki's language: a reference's `updated` and `sources` keys and its "See also" line, and the file prefixes, keys, values and log lines the flows give. Titles and content follow the wiki's language.
+Write every fixed name in English, whatever the wiki's language: a reference's `updated` and `sources` keys and its "See also" line, the file prefixes, keys and values the flows give, and the `_issues/ → GitHub: offered.` log line. Titles and content follow the wiki's language.
 
 **Reference** (`_ref/<subject>.md`, a short lowercase slug):
 
