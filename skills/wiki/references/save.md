@@ -15,7 +15,7 @@ The user asked to keep something said in the conversation ("salva isso"). Save i
    <what was said: the user's exact words when they matter, otherwise a faithful summary of the exchange>
    ```
 
-5. **Write the reference:** create it or add to it, rewriting what was said as reference text, not a quote. Add the note to `fontes` and set `atualizado` to today. When the new version won in step 3, replace the old statement. Link a new reference from its neighbors' "Ver também" and back.
+5. **Write the reference:** create it or add to it, rewriting what was said as reference text, not a quote. Add the note to `sources` and set `updated` to today. When the new version won in step 3, replace the old statement. Link a new reference from its neighbors' "See also" and back.
 6. **Update the index:** a row for a new reference; for an existing one, add trigger words a conversation about the new content would use.
 7. **Log it** in `_log.md`: date, what was saved, which reference.
 8. **Core:** if it meets the core criterion, propose it as a one-line item.

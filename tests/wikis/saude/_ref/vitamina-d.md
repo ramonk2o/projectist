@@ -1,6 +1,6 @@
 ---
-atualizado: 2026-11-27
-fontes: [_src/2026-11-20_exame-sangue.md, _src/2026-11-27_pesquisa-vitamina-d.md]
+updated: 2026-11-27
+sources: [_src/2026-11-20_exame-sangue.md, _src/2026-11-27_pesquisa-vitamina-d.md]
 ---
 # Vitamina D
 
@@ -9,4 +9,4 @@ fontes: [_src/2026-11-20_exame-sangue.md, _src/2026-11-27_pesquisa-vitamina-d.md
 - A médica pediu **reexame em fevereiro de 2027** antes de decidir sobre suplemento.
 - Pesquisa de 27/11: alimentos com vitamina D que não têm lactose incluem sardinha, salmão e gema de ovo.
 
-Ver também: [Exames](exames.md)
+See also: [Exames](exames.md)

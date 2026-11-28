@@ -31,7 +31,7 @@ Ofereça salvar.
 
 
 def build(root, core=3, rows=("a",), refs=None, inbox=()):
-    refs = refs if refs is not None else {"a": "# A\n\nVer também: [A](a.md)\n"}
+    refs = refs if refs is not None else {"a": "# A\n\nSee also: [A](a.md)\n"}
     for d in ("_in", "_src", "_ref"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
     text = BLOCK.format(
@@ -71,7 +71,7 @@ class CheckWiki(unittest.TestCase):
             core=11,
             rows=("a", "missing"),
             refs={
-                "a": "# A\n\nVer também: [B](gone.md)\n",
+                "a": "# A\n\nSee also: [B](gone.md)\n",
                 "orphan": "# O\n",
                 "long": "x\n" * 121,
             },

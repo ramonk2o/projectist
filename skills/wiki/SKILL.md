@@ -41,29 +41,29 @@ _issues/      pending items, only in a project without GitHub
 - **Write only inside the block** in CLAUDE.md. Never change a line outside it.
 - **`_src/` only receives files.** Never edit or delete one there.
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence.
-- **Traceable:** every statement in a reference comes from a file listed in its `fontes`. Nothing from memory or general knowledge.
+- **Traceable:** every statement in a reference comes from a file listed in its `sources`. Nothing from memory or general knowledge.
 - **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted). One line each, at most 10 items. It enters only on the user's yes; log it.
 - **Size:** a reference has at most 120 lines. When an addition would pass that, split it into two subjects and update the index.
 
 ## Formats
 
-Keep the frontmatter keys as written below, whatever the wiki's language.
+Keep the frontmatter keys and the "See also" line in English, as written below, whatever the wiki's language; the title and content follow the wiki's language.
 
 **Reference** (`_ref/<subject>.md`, a short lowercase slug):
 
 ```markdown
 ---
-atualizado: 2026-11-27
-fontes: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversa-vitamina-d.md]
+updated: 2026-11-27
+sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversa-vitamina-d.md]
 ---
 # Vitamina D
 
 - Último valor: 22 ng/mL (20/11/2026), abaixo do ideal.
 
-Ver também: [Exames](exames.md)
+See also: [Exames](exames.md)
 ```
 
-One reference per subject, never per source. When the difference matters, separate facts, decisions (with the why) and preferences under their own headings: they age differently. "Ver também" uses plain Markdown links to neighboring references, never `[[wikilinks]]`.
+One reference per subject, never per source. When the difference matters, separate facts, decisions (with the why) and preferences under their own headings: they age differently. "See also" uses plain Markdown links to neighboring references, never `[[wikilinks]]`.
 
 **Index row** (in the block's table): when to read the reference, as the words a conversation would use, not a summary of it.
 

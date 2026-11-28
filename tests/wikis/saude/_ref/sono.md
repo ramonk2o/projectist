@@ -1,6 +1,6 @@
 ---
-atualizado: 2026-11-18
-fontes: [_src/2026-11-22_conversa.md]
+updated: 2026-11-18
+sources: [_src/2026-11-22_conversa.md]
 ---
 # Sono
 
@@ -9,4 +9,4 @@ fontes: [_src/2026-11-22_conversa.md]
 - Chá de camomila à noite funciona bem (com bebida de aveia, nunca leite comum).
 - Telas desligadas às 22h30.
 
-Ver também: [Alimentação](alimentacao.md)
+See also: [Alimentação](alimentacao.md)

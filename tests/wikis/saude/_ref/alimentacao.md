@@ -1,6 +1,6 @@
 ---
-atualizado: 2026-11-24
-fontes: [_src/2026-11-22_conversa.md]
+updated: 2026-11-24
+sources: [_src/2026-11-22_conversa.md]
 ---
 # Alimentação
 
@@ -10,4 +10,4 @@ fontes: [_src/2026-11-22_conversa.md]
 - Leite: uso bebida de aveia. Queijo: só os sem lactose, e com moderação por causa do sódio.
 - Jantar ideal termina até as 20h (ajuda no sono, ver [Sono](sono.md)).
 
-Ver também: [Exames](exames.md)
+See also: [Exames](exames.md)
