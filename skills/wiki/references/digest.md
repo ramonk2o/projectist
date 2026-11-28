@@ -1,0 +1,14 @@
+# Digest
+
+The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run.
+
+1. **List `_in/`.** When it's empty, say so and stop. Read each file. A file you can't read stays in `_in/`, named in the report.
+2. **Group by subject,** choosing each subject as save does (`save.md`, step 2): what one file brings may go to several references, and several files on one subject go to one reference. Read the references each group touches, and the core.
+3. **Check for conflicts** with the references and the core. Show each contradiction with both versions and their sources, and ask which holds; until the user answers, leave that statement out, digest the rest, and write it once they answer. A newer dated value of something that changes over time (an exam result, a weight) isn't a contradiction: add it with its date, keeping the earlier one.
+4. **Move each original** to `_src/YYYY-mm-dd_<name>.<ext>`, named with the file's own name as a short lowercase slug, prefixed by today's date unless the name already starts with a date; then keep that one and add no other. Move it as it is: never edit, convert or rename it afterwards.
+5. **Write the references:** rewrite what each source says as reference text, with dates where the material gives them. Separate facts, decisions (with the why) and preferences under their own headings when the difference matters. Add each source to `fontes`, set `atualizado` to today, link neighbors in "Ver também" both ways, and split a reference that would pass 120 lines.
+6. **Update the index:** a row for each new reference; new trigger words for an existing one whose content grew.
+7. **Log** one line per file in `_log.md`: date, what came in, which references.
+8. **Look for gaps:** something the material cites that the wiki doesn't have (an October report mentioned in an exam, an attachment that didn't come). Offer to note each as a pending item.
+9. **Core:** propose, as one-line items, what meets the core criterion.
+10. **Report** in a short list: what came in, which references were created or updated, the conflicts waiting for an answer, the core proposals and the gaps offered.
