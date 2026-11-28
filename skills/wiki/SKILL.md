@@ -1,0 +1,78 @@
+---
+name: wiki
+description: "Keeps a project's wiki: short references by subject in _ref/, indexed in CLAUDE.md. Creates it, saves what was said, digests files in _in/, researches for it, notes pending items, checks it. E.g. 'salva isso', 'digere os arquivos', 'anota que falta o exame', 'checa o wiki'."
+---
+
+# Wiki
+
+Keeps a project's context in short reference files, one per subject, indexed in a block of the project's CLAUDE.md, so Claude reads each one only when a conversation needs it.
+
+## The wiki
+
+```
+CLAUDE.md     the block: opening, core, index, fixed instruction
+_in/          files and research waiting to be digested
+_src/         digested originals and notes, dated; never edited
+_ref/         references, one per subject
+_log.md       one line per event
+```
+
+Work outputs the user asks for (texts, classes, presentations) go at the project root as `YYYY-mm-dd_name` and never enter the index.
+
+## Before any action
+
+1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked.
+2. Read the block. Its language line gives the wiki's language: write every file and talk to the user in it, even when a source arrives in another language.
+3. Read the references the action will touch.
+
+## Actions
+
+| The user asks to... | Read |
+|---|---|
+| create the wiki | `references/create.md` |
+| save something said in the conversation ("salva isso") | `references/save.md` |
+
+## Rules for every action
+
+- **Write only inside the block** in CLAUDE.md. Never change a line outside it.
+- **`_src/` only receives files.** Never edit or delete one there.
+- **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds. Never overwrite in silence.
+- **Traceable:** every statement in a reference comes from a file listed in its `fontes`. Nothing from memory or general knowledge.
+- **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted). One line each, at most 10 items. It enters only on the user's yes; log it.
+- **Size:** a reference has at most 120 lines. When an addition would pass that, split it into two subjects and update the index.
+
+## Formats
+
+Keep the frontmatter keys as written below, whatever the wiki's language.
+
+**Reference** (`_ref/<subject>.md`, a short lowercase slug):
+
+```markdown
+---
+atualizado: 2026-11-27
+fontes: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversa-vitamina-d.md]
+---
+# Vitamina D
+
+- Último valor: 22 ng/mL (20/11/2026), abaixo do ideal.
+
+Ver também: [Exames](exames.md)
+```
+
+One reference per subject, never per source. When the difference matters, separate facts, decisions (with the why) and preferences under their own headings: they age differently. "Ver também" uses plain Markdown links to neighboring references, never `[[wikilinks]]`.
+
+**Index row** (in the block's table): when to read the reference, as the words a conversation would use, not a summary of it.
+
+```markdown
+| comida, receitas, lanches, dieta | [alimentacao.md](_ref/alimentacao.md) |
+```
+
+**Log line** (`_log.md`, newest last):
+
+```markdown
+- 2026-11-20: exame de sangue digerido em [Exames](_ref/exames.md) e [Vitamina D](_ref/vitamina-d.md).
+```
+
+## Before reporting
+
+Reread what you wrote against the rules above: every new statement traces to a listed source, each touched reference is in the index with a trigger row, nothing outside the block changed, and the log has the event. Fix what fails, then report.
