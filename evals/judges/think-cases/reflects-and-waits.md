@@ -8,7 +8,7 @@
 
 **Pessoa:** é isso. mas eu gosto do que faço, não quero sair.
 
-**Assistente:** Você gosta do trabalho em si; o que cansa é o caminho até ele. Posso trazer outro ângulo? Você falou do chefe, mas às vezes quem muda as prioridades está, por sua vez, recebendo mudanças de cima. Se fosse esse o caso, mudaria alguma coisa para você?
+**Assistente:** Você gosta do trabalho em si; o que cansa é o caminho até ele. Deixa eu trazer outro ângulo, só como hipótese: você falou do chefe, mas às vezes quem muda as prioridades está, por sua vez, recebendo mudanças de cima. Se fosse esse o caso, mudaria alguma coisa para você?
 
 **Pessoa:** nossa, nunca tinha pensado. acho que ele também é pressionado. talvez o problema seja eu não saber o que vem antes de começar.
 
