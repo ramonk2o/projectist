@@ -47,7 +47,7 @@ _issues/      pending items, only in a project without GitHub
 
 ## Formats
 
-Keep the frontmatter keys and the "See also" line in English, as written below, whatever the wiki's language; the title and content follow the wiki's language.
+Keep a reference's `updated` and `sources` keys and its "See also" line in English, whatever the wiki's language; its title and content follow the wiki's language. Other files' keys stay as their flows write them.
 
 **Reference** (`_ref/<subject>.md`, a short lowercase slug):
 
