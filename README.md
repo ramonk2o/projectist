@@ -4,6 +4,8 @@ Keeps the context of any kind of project (health, classes, research, creative wo
 
 Material comes in three ways: files dropped in an `_in/` folder, things said in conversation ("save this"), and web research. Everything is digested into references by subject.
 
+It also helps you think a situation through, on any subject, in a conversation that listens more than it asks and plans only when there is something to do.
+
 ## Skills
 
 - **`wiki`**: one skill for the whole wiki:
@@ -13,6 +15,11 @@ Material comes in three ways: files dropped in an `_in/` folder, things said in 
   - researches on the web in a separate agent and saves the result to `_in/`, digested only when you say so;
   - notes pending items, as GitHub issues or, without GitHub, files in `_issues/`;
   - checks the whole wiki on request ("check the wiki"), with the script and an agent that reads only the wiki.
+- **`think`**: helps you think something through ("I need to think about…", `/projectist:think`):
+  - reflects back what it understood, asks one thing at a time, and gently offers another angle;
+  - offers no solution or plan unless asked, and offers to stop once something is clear, decided or accepted;
+  - researches only when asked or when you accept its offer;
+  - on signs of risk to life, stops and points to human help (in Brazil, CVV, 188). It doesn't diagnose or treat.
 
 ## Agents
 

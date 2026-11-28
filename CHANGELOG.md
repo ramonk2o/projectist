@@ -10,6 +10,7 @@ applied to how the skills behave.
 
 ### Added
 
+- think: new skill. It helps anyone think a situation through, on any subject: it reflects more than it asks, one question at a time, tests the person's framing and offers another angle, gives no solution or plan unless asked, and offers to end with a short summary once a result arrives. On action talk it asks whether to organize how. It researches only when asked, and on signs of risk to life it stops and points to human help.
 - wiki: new skill. It creates the wiki (the `_in/`, `_src/` and `_ref/` folders, `_log.md` and a block in CLAUDE.md with an opening, a core, a trigger index and an instruction to offer saving), and saves what was said in a conversation ("salva isso") into a reference by subject, with a dated note as its source.
 - wiki: digests the files dropped in `_in/` ("digere os arquivos") into references by subject, moves each original to `_src/` with the date, asks about contradictions and offers to note what the material cites but the wiki lacks.
 - wiki: a check script (`scripts/check_wiki.py`, Python standard library only) reports references missing from the index, index entries to missing files, broken links, references over 120 lines, a core over 10 items and files left in `_in/`. Digestion runs it on the references it changed.

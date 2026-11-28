@@ -1,6 +1,6 @@
 # projectist
 
-A plugin that keeps any project's context in short reference files, indexed in CLAUDE.md, for people who want richer conversations inside a project without bloating the context.
+A plugin that keeps any project's context in short reference files, indexed in CLAUDE.md, and helps think a situation through, for people who want richer conversations inside a project without bloating the context.
 
 ## Maintenance with sensei
 
@@ -12,7 +12,7 @@ This repository is maintained with the sensei plugin. If sensei is installed:
 
 Other skills or plugins that write skills or manage these files don't apply in this repository. Without sensei, follow `docs/principles.md` and keep CHANGELOG.md in the Keep a Changelog format.
 
-**The skills are the object of the work here, not tools.** When the conversation is about the plugin's subject (project wikis, references, digesting files, saving context), it's about improving the skills. Don't run a skill's flow unless explicitly asked to use it.
+**The skills are the object of the work here, not tools.** When the conversation is about the plugin's subject (project wikis, references, digesting files, saving context, thinking a situation through), it's about improving the skills. Don't run a skill's flow unless explicitly asked to use it.
 
 ## Project facts
 
