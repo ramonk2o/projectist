@@ -11,20 +11,18 @@ Without GitHub, create `_issues/<n>-<slug>.md`, creating `_issues/` with the fir
 ```markdown
 ---
 title: Adicionar os exames de outubro
-status: aberta
-criada: 2026-11-28
+status: open
+created: 2026-11-28
 ---
 <what is missing, in the user's words or the material's, and the reference it belongs to when one exists>
 ```
-
-Keep the keys and the `status` values (`aberta`, `fechada`) as written, whatever the wiki's language.
 
 Log each item created or closed in `_log.md`.
 
 ## Closing
 
-When digestion brings what an open item was waiting for (read the open files in `_issues/`, or `gh issue list --state open`), close it and say so; when only part of it came, leave it open and say what's still missing. To close: on GitHub, `gh issue close` with a comment naming the reference; in `_issues/`, set `status: fechada` and add `fechada: <today>`. A closed file stays.
+When digestion brings what an open item was waiting for (read the open files in `_issues/`, or `gh issue list --state open`), close it and say so; when only part of it came, leave it open and say what's still missing. To close: on GitHub, `gh issue close` with a comment naming the reference; in `_issues/`, set `status: closed` and add `closed: <today>`. A closed file stays.
 
 ## Moving to GitHub
 
-When a project with open items in `_issues/` gains a GitHub remote, offer once, in one line before the action you were asked for, to move them to issues, then go on with that action. Log the offer as `- <today>: _issues/ → GitHub: oferecido.`, exactly so, whatever the wiki's language, so it isn't repeated. On a yes, create one issue per open item, then close each file as above, adding a line with its issue's link.
+When a project with open items in `_issues/` gains a GitHub remote, offer once, in one line before the action you were asked for, to move them to issues, then go on with that action. Log the offer as `- <today>: _issues/ → GitHub: offered.`, exactly so, so it isn't repeated. On a yes, create one issue per open item, then close each file as above, adding a line with its issue's link.

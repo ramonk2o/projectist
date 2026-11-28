@@ -1,6 +1,6 @@
 ---
 updated: 2026-11-27
-sources: [_src/2026-11-20_exame-sangue.md, _src/2026-11-27_pesquisa-vitamina-d.md]
+sources: [_src/2026-11-20_exame-sangue.md, _src/2026-11-27_research-vitamina-d.md]
 ---
 # Vitamina D
 

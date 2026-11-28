@@ -1,6 +1,6 @@
 ---
 updated: 2026-11-24
-sources: [_src/2026-11-22_conversa.md]
+sources: [_src/2026-11-22_conversation.md]
 ---
 # Alimentação
 

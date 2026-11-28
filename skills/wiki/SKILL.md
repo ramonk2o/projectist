@@ -47,14 +47,14 @@ _issues/      pending items, only in a project without GitHub
 
 ## Formats
 
-Keep a reference's `updated` and `sources` keys and its "See also" line in English, whatever the wiki's language; its title and content follow the wiki's language. Other files' keys stay as their flows write them.
+Write every fixed name in English, whatever the wiki's language: a reference's `updated` and `sources` keys and its "See also" line, the file prefixes, keys and values the flows give, and the `_issues/ → GitHub: offered.` log line. Titles and content follow the wiki's language.
 
 **Reference** (`_ref/<subject>.md`, a short lowercase slug):
 
 ```markdown
 ---
 updated: 2026-11-27
-sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversa-vitamina-d.md]
+sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversation-vitamina-d.md]
 ---
 # Vitamina D
 

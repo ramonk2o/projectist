@@ -5,12 +5,12 @@ The user asked to keep something said in the conversation ("salva isso"). Save i
 1. **Find what "isso" is:** the decision, fact or preference the user points to, usually the latest one in the conversation. When it could be two different things, ask which, in one sentence, and stop until they answer. "Salva tudo" covers each of them.
 2. **Choose the subject:** the reference a conversation about it would open, going by the index rows (a new food restriction goes to the food reference). Create one only when no row would bring it, named for a subject broad enough to gather what comes later (`aulas`, not `duracao-das-aulas`). Read that reference and the core.
 3. **Check for a conflict:** if it contradicts a reference or a core item, show both versions, with the date and source of the saved one, and ask which holds. When the user already said the old one changed ("agora é", "mudou"), that is the answer: don't ask. When the old one holds, save nothing and say so.
-4. **Record the note** in `_src/YYYY-mm-dd_conversa-<slug>.md`, one per subject saved, adding `-2`, `-3` to the name when it exists:
+4. **Record the note** in `_src/YYYY-mm-dd_conversation-<slug>.md`, one per subject saved, adding `-2`, `-3` to the name when it exists:
 
    ```markdown
    ---
-   tipo: conversa
-   data: <today>
+   type: conversation
+   date: <today>
    ---
    <what was said: the user's exact words when they matter, otherwise a faithful summary of the exchange>
    ```
