@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-28
+
+First release: the wiki skill keeps a project's context in short references indexed in CLAUDE.md, and the think skill helps think a situation through.
+
 ### Added
 
 - think: in a project with a wiki, it offers at the end to save the summary or plan through the wiki's save flow, and its research lands in `_in/`, digested only on request. A later conversation picks up from what was saved. Without a wiki it writes no file.
