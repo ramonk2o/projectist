@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+Wiki folders reach GitHub from the first push: new wikis keep a `.gitkeep` in each default folder, and the check offers to add it to older ones.
+
 ### Changed
 
 - wiki: creating the wiki puts an empty `.gitkeep` in `_in/`, `_src/` and `_ref/`, so the folders reach GitHub from the first push, even while empty. It stays there for good, and digestion doesn't count or move it.
