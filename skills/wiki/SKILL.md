@@ -11,7 +11,8 @@ Keeps a project's context in short reference files, one per subject, indexed in 
 
 ```
 CLAUDE.md     the block: opening, core, index, fixed instruction
-_in/          files and research waiting to be digested
+_in/          files waiting to be digested
+_tmp/         working files: research, prototypes, downloads, drafts
 _src/         digested originals and notes, dated; never edited
 _ref/         references, one per subject
 _log.md       one line per event
@@ -40,7 +41,7 @@ _issues/      pending items, only in a project without GitHub
 
 - **Write only inside the block** in CLAUDE.md. Never change a line outside it.
 - **`_src/` only receives files.** Never edit or delete one there.
-- **`.gitkeep`:** `_in/`, `_src/` and `_ref/` each keep an empty `.gitkeep`, so Git tracks them while empty. Never move or delete it, and never count it as a file of the folder.
+- **`.gitkeep`:** `_in/`, `_tmp/`, `_src/` and `_ref/` each keep an empty `.gitkeep`, so Git tracks them while empty. Never move or delete it, and never count it as a file of the folder. When a flow needs one of these folders and it's missing, create it with its `.gitkeep`.
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence.
 - **Traceable:** every statement in a reference comes from a file listed in its `sources`. Nothing from memory or general knowledge.
 - **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted). One line each, at most 10 items. It enters only on the user's yes; log it.

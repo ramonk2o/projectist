@@ -39,6 +39,7 @@ Claude asks, in one sentence, what the project is about, and sets up a few folde
 ```
 CLAUDE.md     the table of contents (projectist only touches its own block)
 _in/          drop files here to be digested
+_tmp/         working files: research, prototypes, downloads, drafts
 _src/         the originals, kept as they came, dated
 _ref/         the notes, one per subject
 _log.md       a diary of what changed, one line per event
@@ -54,7 +55,7 @@ Material comes in three ways:
 |---|---|
 | drop files in `_in/` (PDFs, notes, transcripts) and say **"digest the files"** | reads them, files what matters under the right subjects, and moves the originals to `_src/` |
 | say **"save this"** during a conversation | saves the decision, fact or preference you just talked about |
-| ask **"research…"** | searches the web separately, leaves the result in `_in/`, and digests it only when you say so |
+| ask **"research…"** | searches the web separately, leaves the result in `_tmp/`, and digests it only when you say so |
 
 Every note points back to where each fact came from. When a new source disagrees with an old one, Claude shows you both and asks which is right, instead of quietly overwriting.
 
@@ -110,6 +111,7 @@ Ana keeps a folder for her health. A month in, it looks like this:
 health/
 ├── CLAUDE.md
 ├── _in/
+├── _tmp/
 ├── _src/   2026-11-20_blood-test.pdf, 2026-11-27_conversation-vitamin-d.md, …
 ├── _ref/   exams.md, vitamin-d.md, sleep.md, food.md
 └── _log.md
