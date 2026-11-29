@@ -11,6 +11,7 @@ applied to how the skills behave.
 ### Changed
 
 - wiki: creating the wiki puts an empty `.gitkeep` in `_in/`, `_src/` and `_ref/`, so the folders reach GitHub from the first push, even while empty. It stays there for good, and digestion doesn't count or move it.
+- wiki: the check script reports a default folder (`_in/`, `_src/`, `_ref/`) that is missing or has no `.gitkeep`, so "checa o wiki" on a wiki created before offers to create them, only on the user's yes.
 
 ## [0.1.0] - 2026-11-28
 

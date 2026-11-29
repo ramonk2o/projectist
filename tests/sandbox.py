@@ -36,8 +36,6 @@ def prepare(wiki, inbox):
     dest = os.path.join(BASE, wiki)
     shutil.rmtree(dest, ignore_errors=True)
     shutil.copytree(src, dest)
-    for d in ("_in", "_src", "_ref"):  # git keeps no empty folders
-        os.makedirs(os.path.join(dest, d), exist_ok=True)
     for f in inbox:
         shutil.copy(f, os.path.join(dest, "_in"))
     return dest

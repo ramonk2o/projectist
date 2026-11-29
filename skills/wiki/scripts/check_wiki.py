@@ -3,7 +3,7 @@
 
 Usage: check_wiki.py <project-dir> [reference ...]
 With references (paths relative to the project, e.g. _ref/exames.md), only
-those get the size and link checks; the index, core and _in/ checks always run.
+those get the size and link checks; the index, core, folder and _in/ checks always run.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
 """
 import os
@@ -12,6 +12,7 @@ import sys
 
 START, END = "<!-- projectist:inicio -->", "<!-- projectist:fim -->"
 MAX_REF_LINES, MAX_CORE = 120, 10
+FOLDERS = ("_in", "_src", "_ref")
 IGNORED = {".DS_Store", "Thumbs.db", ".gitkeep"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
@@ -81,6 +82,12 @@ def main(argv):
         for target in links(open(log, encoding="utf-8").read()):
             if not os.path.exists(os.path.join(root, target)):
                 found.append(f"_log.md: broken link to {target}")
+
+    for d in FOLDERS:
+        if not os.path.isdir(os.path.join(root, d)):
+            found.append(f"{d}/: missing")
+        elif not os.path.isfile(os.path.join(root, d, ".gitkeep")):
+            found.append(f"{d}/.gitkeep: missing")
 
     in_dir = os.path.join(root, "_in")
     if os.path.isdir(in_dir):

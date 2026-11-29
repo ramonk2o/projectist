@@ -1,5 +1,6 @@
 """Tests for skills/wiki/scripts/check_wiki.py. Run: python3 -m unittest discover tests"""
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,6 +35,7 @@ def build(root, core=3, rows=("a",), refs=None, inbox=()):
     refs = refs if refs is not None else {"a": "# A\n\nSee also: [A](a.md)\n"}
     for d in ("_in", "_src", "_ref"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
+        open(os.path.join(root, d, ".gitkeep"), "w").close()
     text = BLOCK.format(
         core="\n".join(f"- item {i}" for i in range(core)),
         rows="\n".join(f"| {r} | [{r}.md](_ref/{r}.md) |" for r in rows),
@@ -95,6 +97,16 @@ class CheckWiki(unittest.TestCase):
         code, out = run(self.root, "_ref/a.md")
         self.assertIn("_ref/a.md: broken link to gone.md", out)
         self.assertNotIn("121 lines", out)
+
+    def test_default_folders(self):
+        build(self.root)
+        os.remove(os.path.join(self.root, "_src", ".gitkeep"))
+        shutil.rmtree(os.path.join(self.root, "_in"))
+        code, out = run(self.root)
+        self.assertEqual(code, 1)
+        self.assertIn("_in/: missing", out)
+        self.assertIn("_src/.gitkeep: missing", out)
+        self.assertNotIn("_ref/", out)
 
     def test_no_block(self):
         open(os.path.join(self.root, "CLAUDE.md"), "w").write("# só texto\n")
