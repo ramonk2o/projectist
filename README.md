@@ -41,8 +41,7 @@ CLAUDE.md     the table of contents (projectist only touches its own block)
 _in/          drop files here to be digested
 _tmp/         working files: research, prototypes, downloads, drafts
 _src/         the originals, kept as they came, dated
-_ref/         the notes, one per subject
-_log.md       a diary of what changed, one line per event
+_ref/         the notes, one per subject, and _log.md, a diary of what changed, one line per event
 ```
 
 The wiki speaks your language: it's written in whatever language you answered in.
@@ -113,8 +112,7 @@ health/
 ├── _in/
 ├── _tmp/
 ├── _src/   2026-11-20_blood-test.pdf, 2026-11-27_conversation-vitamin-d.md, …
-├── _ref/   exams.md, vitamin-d.md, sleep.md, food.md
-└── _log.md
+└── _ref/   _log.md, exams.md, vitamin-d.md, sleep.md, food.md
 ```
 
 1. **She gets new test results**, drops the PDF in `_in/` and says *"digest the files"*. Claude updates `exams.md` and `vitamin-d.md`, notices the iron result is new and starts `iron.md`, and adds a line to the log.

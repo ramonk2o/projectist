@@ -17,5 +17,5 @@ The user asked to research something for the project ("pesquisa a melhor forma d
    - [<page title>](<url>)
    ```
 
-3. **Log it** in `_log.md`: date, the question, the file saved in `_tmp/`.
+3. **Log it** in `_ref/_log.md`: date, the question, the file saved in `_tmp/`.
 4. **Answer** with the summary, say where it was saved, and offer to digest it. Only if the user says yes, move the file to `_in/` and digest it alone (`digest.md`).

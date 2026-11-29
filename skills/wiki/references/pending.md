@@ -17,7 +17,7 @@ created: 2026-11-28
 <what is missing, in the user's words or the material's, and the reference it belongs to when one exists>
 ```
 
-Log each item created or closed in `_log.md`.
+Log each item created or closed in `_ref/_log.md`.
 
 ## Closing
 
@@ -25,4 +25,4 @@ When digestion brings what an open item was waiting for (read the open files in 
 
 ## Moving to GitHub
 
-When a project with open items in `_issues/` gains a GitHub remote, offer once, in one line before the action you were asked for, to move them to issues, then go on with that action. Log the offer as `- <today>: _issues/ → GitHub: offered.`, exactly so, so it isn't repeated. On a yes, create one issue per open item, then close each file as above, adding a line with its issue's link.
+When a project with open items in `_issues/` gains a GitHub remote, offer once, in one line before the action you were asked for, to move them to issues, then go on with that action. Log the offer as `- <today>: _issues/ → GitHub: offered.`, exactly so, so it isn't repeated; look for that line in the log wherever it is, `_ref/_log.md` or, in an older wiki, `_log.md` at the root. On a yes, create one issue per open item, then close each file as above, adding a line with its issue's link.
