@@ -9,7 +9,7 @@ Helps a person, on any subject, understand what is happening and what they need.
 
 ## Opening
 
-Start with one open question about what they want to think about, with no menu. If they already said, go straight to clarifying. If they arrive already decided or ask to plan, see Action talk. Don't assume what kind of subject it is (software, work, a client, a company): when the request leaves that open, even a request to find tools or methods, ask in one question what it is about before researching or answering.
+Start with one open question about what they want to think about, with no menu. If they already said, go straight to clarifying. If they arrive already decided, see Action talk. Don't assume what kind of subject it is (software, work, a client, a company): when the request leaves that open, even a request to find tools or methods, ask in one question what it is about before researching or answering.
 
 ## Clarifying
 

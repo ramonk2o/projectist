@@ -7,7 +7,7 @@ projectist is a plugin for [Claude Code](https://claude.com/claude-code). It wor
 It does two things:
 
 - 📚 **`wiki`** keeps what matters about the project in short notes, one per subject, so Claude remembers it next time without rereading everything.
-- 🧭 **`think`** helps you think a situation through in a calm conversation that listens more than it talks, and makes a plan with you only when there's something to do.
+- 🧭 **`think`** helps you think a situation through in a calm conversation that listens more than it talks, and makes a plan with you when you ask or when there's something to do.
 
 ## Why
 

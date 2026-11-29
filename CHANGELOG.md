@@ -10,7 +10,7 @@ applied to how the skills behave.
 
 ### Changed
 
-- think: a request to plan, on any subject ("me ajuda a planejar…", "quero organizar como…"), now calls it and goes straight to the one-sentence confirmation and the rounds, without the clarifying phase. When another installed skill is made for planning that subject, it suggests that skill at the confirmation instead of assuming; on a no, it plans as usual.
+- think: a request to plan, on any subject ("me ajuda a planejar…", "quero organizar como…"), now calls it and goes straight to the one-sentence confirmation and the rounds, without the clarifying phase. When another installed skill is made for planning that subject, it first asks whether to use that skill, naming it; on a no, it confirms and plans as usual.
 
 ## [0.2.0] - 2026-11-29
 

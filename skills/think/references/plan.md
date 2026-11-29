@@ -2,7 +2,7 @@
 
 The person said yes to organizing how, asked to plan, or arrived already decided. From here, insisting is fine: settle decisions in rounds until there is something concrete to do. Lists and numbered questions are allowed in this phase; the Clarifying rules come back only if you go back to clarifying. Safety and never naming the technique still hold.
 
-1. **Confirm in one sentence** what will be planned, in the person's words ("Então vamos organizar como você vai X, certo?"). Then wait for the yes before the first round. Someone who arrived already decided gets this confirmation first, without the clarifying phase. If another installed skill is made for planning this subject (its description says so), suggest it in the same sentence ("Tem uma skill feita para planejar isso; quer usar ela?") without calling it. On a no, or when there is none, plan here.
+1. **Confirm in one sentence** what will be planned, in the person's words ("Então vamos organizar como você vai X, certo?"). Then wait for the yes before the first round. Someone who arrived already decided gets this confirmation first, without the clarifying phase. If another installed skill is made for planning this subject (its description says so), first ask in one sentence whether they'd rather use it, naming it ("Tem uma skill feita para planejar isso, a X; quer usar ela?"), without calling it. On a yes, leave the planning to it. On a no, or when there is none, confirm and plan here.
 2. **Judge the kind of situation, silently,** and shape the result to it. Never name the kind to the person.
    - A known fix exists: the next step, with almost no plan.
    - Analysis or an expert can work it out: a plan.
