@@ -2,6 +2,7 @@
 """Mechanical check of a projectist wiki. Reports; changes nothing.
 
 Usage: check_wiki.py <project-dir> [reference ...]
+Files in _ref/ starting with _ (the log, _ref/_log.md) are not references.
 With references (paths relative to the project, e.g. _ref/exames.md), only
 those get the size and link checks; the index, core, folder and _in/ checks always run.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
@@ -62,7 +63,7 @@ def main(argv):
     ref_dir = os.path.join(root, "_ref")
     refs = sorted(
         os.path.join("_ref", f) for f in (os.listdir(ref_dir) if os.path.isdir(ref_dir) else [])
-        if f.endswith(".md")
+        if f.endswith(".md") and not f.startswith("_")
     )
     for ref in refs:
         if ref not in indexed:
@@ -77,11 +78,15 @@ def main(argv):
             if not os.path.exists(os.path.normpath(os.path.join(root, "_ref", target))):
                 found.append(f"{ref}: broken link to {target}")
 
-    log = os.path.join(root, "_log.md")
-    if os.path.isfile(log):
-        for target in links(open(log, encoding="utf-8").read()):
-            if not os.path.exists(os.path.join(root, target)):
-                found.append(f"_log.md: broken link to {target}")
+    for log, base in (("_ref/_log.md", "_ref"), ("_log.md", "")):
+        path = os.path.join(root, log)
+        if not os.path.isfile(path):
+            continue
+        if not base:
+            found.append("_log.md: at the root, to be moved to _ref/_log.md")
+        for target in links(open(path, encoding="utf-8").read()):
+            if not os.path.exists(os.path.normpath(os.path.join(root, base, target))):
+                found.append(f"{log}: broken link to {target}")
 
     for d in FOLDERS:
         if not os.path.isdir(os.path.join(root, d)):

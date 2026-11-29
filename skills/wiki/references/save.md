@@ -17,6 +17,6 @@ The user asked to keep something said in the conversation ("salva isso"). Save i
 
 5. **Write the reference:** create it or add to it, rewriting what was said as reference text, not a quote. Add the note to `sources` and set `updated` to today. When the new version won in step 3, replace the old statement. Link a new reference from its neighbors' "See also" and back.
 6. **Update the index:** a row for a new reference; for an existing one, add trigger words a conversation about the new content would use.
-7. **Log it** in `_log.md`: date, what was saved, which reference.
+7. **Log it** in `_ref/_log.md`: date, what was saved, which reference.
 8. **Core:** if it meets the core criterion, propose it as a one-line item.
 9. **Report** in a few lines: what was saved, in which reference and note, the old version it replaced, any core proposal, and any saved statement the new one puts in doubt without contradicting it (left unchanged).

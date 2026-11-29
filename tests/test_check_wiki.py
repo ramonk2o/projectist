@@ -47,7 +47,7 @@ def build(root, core=3, rows=("a",), refs=None, inbox=()):
             f.write(body)
     for name in inbox:
         open(os.path.join(root, "_in", name), "w").close()
-    open(os.path.join(root, "_log.md"), "w").write("- 2026-11-28: wiki criado.\n")
+    open(os.path.join(root, "_ref", "_log.md"), "w").write("- 2026-11-28: wiki criado em [A](a.md).\n")
 
 
 def run(root, *files):
@@ -116,6 +116,26 @@ class CheckWiki(unittest.TestCase):
         open(os.path.join(self.root, "_tmp", "2026-11-29_research-x.md"), "w").close()
         os.makedirs(os.path.join(self.root, "_tmp", "2026-11-29_prototipo"))
         self.assertEqual(run(self.root), (1, "_tmp/.gitkeep: missing\n"))
+
+    def test_log_in_ref(self):
+        build(self.root, refs={"a": "x\n" * 121})
+        with open(os.path.join(self.root, "_ref", "_log.md"), "a") as f:
+            f.write("x\n" * 130 + "- [B](gone.md)\n")
+        code, out = run(self.root)
+        self.assertNotIn("_ref/_log.md: not in the index", out)
+        self.assertNotIn("_ref/_log.md: 1", out)
+        self.assertIn("_ref/_log.md: broken link to gone.md", out)
+        self.assertNotIn("broken link to a.md", out)
+
+    def test_log_at_root(self):
+        build(self.root)
+        os.remove(os.path.join(self.root, "_ref", "_log.md"))
+        open(os.path.join(self.root, "_log.md"), "w").write("- [A](_ref/a.md), [B](_ref/gone.md)\n")
+        code, out = run(self.root)
+        self.assertEqual(code, 1)
+        self.assertIn("_log.md: at the root, to be moved to _ref/_log.md", out)
+        self.assertIn("_log.md: broken link to _ref/gone.md", out)
+        self.assertNotIn("broken link to _ref/a.md", out)
 
     def test_no_block(self):
         open(os.path.join(self.root, "CLAUDE.md"), "w").write("# só texto\n")

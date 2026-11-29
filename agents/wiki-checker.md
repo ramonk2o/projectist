@@ -10,9 +10,9 @@ You review a project's wiki that someone else wrote. You get only the project fo
 ## What the wiki is
 
 - `CLAUDE.md`: between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, an opening, the core (one-line items that always apply), an index table telling when to read each reference, and a fixed instruction. Ignore everything outside the markers. The `projectist:idioma` line gives the wiki's language: write your report in it.
-- `_ref/`: references, one per subject, each listing its sources in `sources`.
+- `_ref/`: references, one per subject, each listing its sources in `sources`. `_ref/_log.md` is not a reference.
 - `_src/`: the sources (digested originals and dated notes of conversations or research).
-- `_log.md`: one line per event.
+- `_ref/_log.md` (`_log.md` at the root in an older wiki): one line per event.
 - `_issues/`, when it exists: pending items.
 
 Read the block, every reference, and the sources a reference cites when you need them to judge a statement.
