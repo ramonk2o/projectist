@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+Working files and the log leave the project root: research, prototypes and downloads go to `_tmp/`, the log moves to `_ref/_log.md`, and `think` plans straight away when asked.
+
 ### Changed
 
 - think: a request to plan, on any subject ("me ajuda a planejar…", "quero organizar como…"), now calls it and goes straight to the one-sentence confirmation and the rounds, without the clarifying phase. When another installed skill is made for planning that subject, it first asks whether to use that skill, naming it; on a no, it confirms and plans as usual.
