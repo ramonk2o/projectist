@@ -11,6 +11,7 @@ applied to how the skills behave.
 ### Changed
 
 - think: a request to plan, on any subject ("me ajuda a planejar…", "quero organizar como…"), now calls it and goes straight to the one-sentence confirmation and the rounds, without the clarifying phase. When another installed skill is made for planning that subject, it first asks whether to use that skill, naming it; on a no, it confirms and plans as usual.
+- wiki: a new `_tmp/` folder, with its `.gitkeep`, holds working files: research by any skill, prototypes, downloaded files and drafts, each as `YYYY-mm-dd_name`. Outputs made to keep stay at the project root. The block's last paragraph says so, and the wiki's research (and `think`'s, through it) is saved to `_tmp/`; on the user's yes to digest, it moves to `_in/` and is digested. The check script reports a missing `_tmp/` and never the files inside it, and "checa o wiki" on an older wiki offers to create the folder and update the block's last paragraph, only on a yes.
 
 ## [0.2.0] - 2026-11-29
 

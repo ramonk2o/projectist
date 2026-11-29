@@ -1,6 +1,6 @@
 # Digest
 
-The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run.
+The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run, except when `research.md` brought you here: then digest only the file it moved, and leave the others in `_in/`.
 
 1. **List `_in/`.** When it's empty, say so and stop. Read each file. A file you can't read stays in `_in/`, named in the report.
 2. **Group by subject,** choosing each subject as save does (`save.md`, step 2): what one file brings may go to several references, and several files on one subject go to one reference. Read the references each group touches, and the core.

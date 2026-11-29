@@ -33,7 +33,7 @@ Ofereça salvar.
 
 def build(root, core=3, rows=("a",), refs=None, inbox=()):
     refs = refs if refs is not None else {"a": "# A\n\nSee also: [A](a.md)\n"}
-    for d in ("_in", "_src", "_ref"):
+    for d in ("_in", "_tmp", "_src", "_ref"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
         open(os.path.join(root, d, ".gitkeep"), "w").close()
     text = BLOCK.format(
@@ -102,11 +102,20 @@ class CheckWiki(unittest.TestCase):
         build(self.root)
         os.remove(os.path.join(self.root, "_src", ".gitkeep"))
         shutil.rmtree(os.path.join(self.root, "_in"))
+        shutil.rmtree(os.path.join(self.root, "_tmp"))
         code, out = run(self.root)
         self.assertEqual(code, 1)
         self.assertIn("_in/: missing", out)
+        self.assertIn("_tmp/: missing", out)
         self.assertIn("_src/.gitkeep: missing", out)
         self.assertNotIn("_ref/", out)
+
+    def test_tmp_gitkeep_and_contents(self):
+        build(self.root)
+        os.remove(os.path.join(self.root, "_tmp", ".gitkeep"))
+        open(os.path.join(self.root, "_tmp", "2026-11-29_research-x.md"), "w").close()
+        os.makedirs(os.path.join(self.root, "_tmp", "2026-11-29_prototipo"))
+        self.assertEqual(run(self.root), (1, "_tmp/.gitkeep: missing\n"))
 
     def test_no_block(self):
         open(os.path.join(self.root, "CLAUDE.md"), "w").write("# só texto\n")

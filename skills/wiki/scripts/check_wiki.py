@@ -12,7 +12,7 @@ import sys
 
 START, END = "<!-- projectist:inicio -->", "<!-- projectist:fim -->"
 MAX_REF_LINES, MAX_CORE = 120, 10
-FOLDERS = ("_in", "_src", "_ref")
+FOLDERS = ("_in", "_tmp", "_src", "_ref")
 IGNORED = {".DS_Store", "Thumbs.db", ".gitkeep"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
