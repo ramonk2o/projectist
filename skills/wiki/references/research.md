@@ -18,4 +18,4 @@ The user asked to research something for the project ("pesquisa a melhor forma d
    ```
 
 3. **Log it** in `_log.md`: date, the question, the file saved in `_tmp/`.
-4. **Answer** with the summary, say where it was saved, and offer to digest it. Only if the user says yes, move the file to `_in/` and digest it (`digest.md`), that file alone: other files waiting in `_in/` stay for a digest the user asks for.
+4. **Answer** with the summary, say where it was saved, and offer to digest it. Only if the user says yes, move the file to `_in/` and digest it alone (`digest.md`).
