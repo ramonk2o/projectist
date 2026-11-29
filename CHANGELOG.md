@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+### Changed
+
+- wiki: creating the wiki puts an empty `.gitkeep` in `_in/`, `_src/` and `_ref/`, so the folders reach GitHub from the first push, even while empty. It stays there for good, and digestion doesn't count or move it.
+
 ## [0.1.0] - 2026-11-28
 
 First release: the wiki skill keeps a project's context in short references indexed in CLAUDE.md, and the think skill helps think a situation through.
