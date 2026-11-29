@@ -7,7 +7,7 @@ projectist is a plugin for [Claude Code](https://claude.com/claude-code). It wor
 It does two things:
 
 - 📚 **`wiki`** keeps what matters about the project in short notes, one per subject, so Claude remembers it next time without rereading everything.
-- 🧭 **`think`** helps you think a situation through in a calm conversation that listens more than it talks, and makes a plan with you only when there's something to do.
+- 🧭 **`think`** helps you think a situation through in a calm conversation that listens more than it talks, and makes a plan with you when you ask or when there's something to do.
 
 ## Why
 
@@ -96,7 +96,7 @@ What to expect:
 
 - It **reflects back** what it understood and asks **one question at a time**.
 - It **doesn't jump to advice**. It may gently offer another way to look at things, and offers to stop once something becomes clear, decided or accepted.
-- **When there's something to do** and you want to, it plans with you in short rounds of decisions. Each comes with a recommendation and its reason, and a plain **"ok"** accepts them all. The plan fits the situation: a single next step, a fuller plan, or small experiments to try.
+- **When there's something to do** and you want to, or as soon as you ask it to plan ("help me plan…"), it plans with you in short rounds of decisions. Each comes with a recommendation and its reason, and a plain **"ok"** accepts them all. The plan fits the situation: a single next step, a fuller plan, or small experiments to try.
 - It **researches only when you ask**, or when you accept its offer.
 - **In a project with a wiki**, it offers at the end to save what became clear, decided or planned, so next time you pick up where you left off.
 

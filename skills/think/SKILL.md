@@ -1,6 +1,6 @@
 ---
 name: think
-description: "Helps someone think a situation through, on any subject: listens, reflects back, asks little and plans only if there is something to do. E.g. 'preciso pensar sobre…', 'me ajuda a entender…', 'help me think this through'. Not for ideas, lists or itineraries asked outright, or the wiki's requests."
+description: "Helps someone think a situation through or plan it, on any subject: listens, reflects, asks little, plans when asked or needed. E.g. 'preciso pensar sobre…', 'me ajuda a entender…', 'me ajuda a planejar…', 'quero organizar como…'. Not for ideas, lists or itineraries asked outright, or wiki requests."
 ---
 
 # Think
