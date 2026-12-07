@@ -41,7 +41,7 @@ Ofereça salvar.
 """
 
 
-def build(root, core=3, rows=("a",), refs=None, inbox=(), stamp="current"):
+def build(root, core=3, rows=("a",), refs=None, inbox=(), stamp="current", core_link="_ref/a.md"):
     refs = refs if refs is not None else {"a": "# A\n\nSee also: [A](a.md)\n"}
     for d in ("_in", "_tmp", "_src", "_ref"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
@@ -50,7 +50,7 @@ def build(root, core=3, rows=("a",), refs=None, inbox=(), stamp="current"):
         stamp = current_format()
     text = BLOCK.format(
         stamp="" if stamp is None else f"<!-- projectist:format {stamp} -->",
-        core="\n".join(f"- item {i}" for i in range(core)),
+        core="\n".join(f"- item {i}" + (f" ([A]({core_link}))" if core_link else "") for i in range(core)),
         rows="\n".join(f"| {r} | [{r}.md](_ref/{r}.md) |" for r in rows),
     )
     with open(os.path.join(root, "CLAUDE.md"), "w") as f:
@@ -157,6 +157,16 @@ class CheckWiki(unittest.TestCase):
         self.assertEqual(run(self.root, "_ref/a.md"), (1, f"CLAUDE.md: format {current - 1}, behind the current format {current}\n"))
         build(self.root, stamp=current + 1)
         self.assertEqual(run(self.root), (1, f"CLAUDE.md: format {current + 1}, newer than this plugin's {current}\n"))
+
+    def test_core_links(self):
+        build(self.root, core=1, core_link=None)
+        self.assertEqual(run(self.root), (1, "CLAUDE.md: core item with no link to _ref/: - item 0\n"))
+        build(self.root, core=1, core_link="_src/x.md")
+        self.assertEqual(run(self.root), (1, "CLAUDE.md: core item with no link to _ref/: - item 0 ([A](_src/x.md))\nCLAUDE.md: broken link to _src/x.md\n"))
+        build(self.root, core=1, core_link="_ref/gone.md")
+        self.assertEqual(run(self.root), (1, "CLAUDE.md: broken link to _ref/gone.md\n"))
+        build(self.root, core=1, core_link=None, stamp=2)
+        self.assertNotIn("core item", run(self.root)[1])
 
     def test_templates_carry_current_format(self):
         for name in ("block.md", "block.pt-BR.md"):

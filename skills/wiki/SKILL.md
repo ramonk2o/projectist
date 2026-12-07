@@ -44,7 +44,7 @@ _issues/      pending items, only in a project without GitHub
 - **`.gitkeep`:** `_in/`, `_tmp/`, `_src/` and `_ref/` each keep an empty `.gitkeep`, so Git tracks them while empty. Never move or delete it, and never count it as a file of the folder. When a flow needs one of these folders and it's missing, create it with its `.gitkeep`.
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence.
 - **Traceable:** every statement in a reference comes from a file listed in its `sources`. Nothing from memory or general knowledge.
-- **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted). One line each, at most 10 items. It enters only on the user's yes; log it.
+- **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted) and a reference already states it, so an item that leaves the core stays in the wiki. At most 10 items: when proposals would pass that, propose which ones leave, the new ones included, keeping health or legal restrictions first, then decisions, then the rest. An item enters or leaves only on the user's yes; log it.
 - **Log:** `_ref/_log.md`, which is not a reference: never index it. A wiki that still has `_log.md` at the root keeps writing there until the update moves it, so there is only one log.
 - **Size:** a reference has at most 120 lines. When an addition would pass that, split it into two subjects and update the index.
 
@@ -72,6 +72,12 @@ One reference per subject, never per source. When the difference matters, separa
 
 ```markdown
 | comida, receitas, lanches, dieta | [alimentacao.md](_ref/alimentacao.md) |
+```
+
+**Core item** (in the block's core): the rule in one line, ending with a link to the reference that states it, titled as that reference.
+
+```markdown
+- Intolerância à lactose: nunca sugerir laticínios sem uma alternativa sem lactose ([Alimentação](_ref/alimentacao.md))
 ```
 
 **Log line** (`_ref/_log.md`, newest last; links relative to `_ref/`):

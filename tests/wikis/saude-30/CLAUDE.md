@@ -2,14 +2,14 @@
 
 <!-- projectist:inicio -->
 <!-- projectist:idioma pt-BR -->
-<!-- projectist:format 2 -->
+<!-- projectist:format 3 -->
 Este projeto guarda o contexto da minha saúde.
 
 ## Núcleo (sempre vale)
 
-- Intolerância à lactose. Nunca sugerir laticínios sem uma alternativa sem lactose.
-- Hipertensão leve, controlada com remédio. Evitar sugestões com muito sódio.
-- Decisão de 22/11/2026: não começar nenhum suplemento sem falar antes com a médica.
+- Intolerância à lactose: nunca sugerir laticínios sem uma alternativa sem lactose ([Alimentação](_ref/alimentacao.md))
+- Hipertensão leve, controlada com remédio. Evitar sugestões com muito sódio ([Cardiologista](_ref/cardiologista.md))
+- Decisão de 22/11/2026: não começar nenhum suplemento sem falar antes com a médica ([Vitamina D](_ref/vitamina-d.md))
 
 ## Índice
 
