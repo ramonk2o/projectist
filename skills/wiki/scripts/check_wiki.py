@@ -7,6 +7,7 @@ With references (paths relative to the project, e.g. _ref/exames.md), only
 those get the size and link checks; the format, index, core, folder and _in/
 checks always run. The current format is the last "## Format N" heading of
 references/format-changes.md; a block without a format line is format 0.
+From format 3, each core item links to a reference in _ref/.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
 """
 import os
@@ -15,6 +16,7 @@ import sys
 
 START, END = "<!-- projectist:inicio -->", "<!-- projectist:fim -->"
 MAX_REF_LINES, MAX_CORE = 120, 10
+CORE_LINKS = 3  # the format from which each core item links to its reference
 FOLDERS = ("_in", "_tmp", "_src", "_ref")
 IGNORED = {".DS_Store", "Thumbs.db", ".gitkeep"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -61,6 +63,10 @@ def main(argv):
     core_items = [l for l in core.splitlines() if l.strip().startswith("- ")]
     if len(core_items) > MAX_CORE:
         found.append(f"CLAUDE.md: core has {len(core_items)} items, over {MAX_CORE}")
+    if wiki_format >= CORE_LINKS:
+        for item in core_items:
+            if not any(os.path.normpath(t).startswith("_ref" + os.sep) for t in links(item)):
+                found.append(f"CLAUDE.md: core item with no link to _ref/: {item.strip()}")
 
     indexed = set()
     for line in block.splitlines():

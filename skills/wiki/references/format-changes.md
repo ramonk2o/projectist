@@ -15,3 +15,9 @@ Each entry says what changed, how to recognize a wiki that doesn't have it yet, 
 - **What changed:** the log lives in `_ref/_log.md`, with links relative to `_ref/`.
 - **Without it:** `_log.md` at the project root.
 - **Update:** move it to `_ref/_log.md`, rewriting each link relative to `_ref/` (`_ref/exames.md` becomes `exames.md`, `_src/x.pdf` becomes `../_src/x.pdf`).
+
+## Format 3
+
+- **What changed:** each core item ends with a link to the reference that states its rule, as SKILL.md's Core item format shows.
+- **Without it:** a core item with no link to `_ref/`.
+- **Update:** end each item with a link to the reference that states its rule, changing nothing else in the line. Leave an item that no reference states as it is, and in the report propose writing its rule into the reference of its subject. Only on the user's yes, write it as `save.md` does from step 2, citing the note in `_src/` that already holds the rule instead of a new one when there is one, and add the link.
