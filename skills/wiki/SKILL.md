@@ -66,7 +66,7 @@ sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversation-vitamin
 See also: [Exames](exames.md)
 ```
 
-A value that a source or the user refers to without giving gets a mark in the wiki's language, with where it might be, never a guess:
+A value that a source or the user refers to without giving gets a mark in the wiki's language, with where it might be (what the source or the user said about it), never a guess; a value the user says they don't know or remember counts:
 
 ```markdown
 - Colesterol HDL: (faltando: citado no laudo de outubro, que não veio)
