@@ -14,6 +14,7 @@ applied to how the skills behave.
 
 ### Changed
 
+- wiki: "checa o wiki" reports a core item whose linked reference doesn't state its rule, or states it more weakly or narrowly, and proposes, in order: linking the item to a reference that states it, writing the rule into the linked reference with a source that supports it, or asking the user whether the rule holds and where it came from.
 - wiki: a value that a source or the user refers to without giving is marked in the reference, in the wiki's language, with where it might be (`- Colesterol HDL: (faltando: citado no laudo de outubro, que não veio)`), instead of being left out or guessed. Digest and save write the mark and offer each one as a pending item, as they do gaps; in the digest, a cited document and the marks it would fill are one item, named after the document. When the value arrives it replaces the mark. A wiki without marks stays valid, so there is no format change.
 - wiki: the digest deletes from `_in/` a file identical byte for byte (same `shasum -a 256`) to one in `_src/`, adding no source and no reference text, and the report names the original it copies. A file that differs follows the normal flow.
 - wiki: the check script reports a wiki behind the current format instead of a `_log.md` at the root, and "checa o wiki" proposes the update instead of moving the log or replacing the block's last paragraph itself. New wikis are created at the current format.
