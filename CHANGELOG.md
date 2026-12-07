@@ -8,6 +8,14 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+### Added
+
+- wiki: the block carries its format (`<!-- projectist:format N -->`, after the language line), and "atualiza o wiki" brings an older wiki up to the current one. It copies the block and `_ref/` to `_tmp/` first, applies each format change, and a new read-only agent, `update-judge`, compares before and after; what it finds is fixed, at most in two rounds, and what's still wrong restores the copy, with or without Git.
+
+### Changed
+
+- wiki: the check script reports a wiki behind the current format instead of a `_log.md` at the root, and "checa o wiki" proposes the update instead of moving the log or replacing the block's last paragraph itself. New wikis are created at the current format.
+
 ## [0.3.0] - 2026-11-29
 
 Working files and the log leave the project root: research, prototypes and downloads go to `_tmp/`, the log moves to `_ref/_log.md`, and `think` plans straight away when asked.

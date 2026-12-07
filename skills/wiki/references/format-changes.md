@@ -1,0 +1,17 @@
+# Format changes
+
+A wiki's format is the number in its block's `<!-- projectist:format N -->` line, right after the language line; a block without that line is format 0. Each heading below is one format, in order, and the last one is the current format: `check_wiki.py` reads it from there, and both block templates in `../assets/` carry it. A new format is one new entry at the end, with the templates' stamp moved to its number.
+
+Each entry says what changed, how to recognize a wiki that doesn't have it yet, and what the update (`update.md`) does.
+
+## Format 1
+
+- **What changed:** working files (research by any skill, prototypes, downloaded files, drafts) go to `_tmp/`, and the block's last paragraph says so.
+- **Without it:** `_tmp/` is missing, or the block's last paragraph sends research to `_in/` instead of working files to `_tmp/`.
+- **Update:** create `_tmp/` with its `.gitkeep`, and replace the block's last paragraph with the current template's (`../assets/block.pt-BR.md` for a wiki in Portuguese, otherwise `../assets/block.md` translated into the wiki's language).
+
+## Format 2
+
+- **What changed:** the log lives in `_ref/_log.md`, with links relative to `_ref/`.
+- **Without it:** `_log.md` at the project root.
+- **Update:** move it to `_ref/_log.md`, rewriting each link relative to `_ref/` (`_ref/exames.md` becomes `exames.md`, `_src/x.pdf` becomes `../_src/x.pdf`).

@@ -4,7 +4,9 @@
 Usage: check_wiki.py <project-dir> [reference ...]
 Files in _ref/ starting with _ (the log, _ref/_log.md) are not references.
 With references (paths relative to the project, e.g. _ref/exames.md), only
-those get the size and link checks; the index, core, folder and _in/ checks always run.
+those get the size and link checks; the format, index, core, folder and _in/
+checks always run. The current format is the last "## Format N" heading of
+references/format-changes.md; a block without a format line is format 0.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
 """
 import os
@@ -16,6 +18,13 @@ MAX_REF_LINES, MAX_CORE = 120, 10
 FOLDERS = ("_in", "_tmp", "_src", "_ref")
 IGNORED = {".DS_Store", "Thumbs.db", ".gitkeep"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+STAMP = re.compile(r"<!-- projectist:format (\d+) -->")
+CHANGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "format-changes.md")
+
+
+def current_format():
+    formats = re.findall(r"^## Format (\d+)\s*$", open(CHANGES, encoding="utf-8").read(), re.M)
+    return int(formats[-1]) if formats else 0
 
 
 def links(text):
@@ -39,6 +48,13 @@ def main(argv):
         print("CLAUDE.md: no projectist block")
         return 1
     block = text.split(START, 1)[1].split(END, 1)[0]
+
+    stamp, current = STAMP.search(block), current_format()
+    wiki_format = int(stamp.group(1)) if stamp else 0
+    if wiki_format < current:
+        found.append(f"CLAUDE.md: format {wiki_format}{'' if stamp else ' (no stamp)'}, behind the current format {current}")
+    elif wiki_format > current:
+        found.append(f"CLAUDE.md: format {wiki_format}, newer than this plugin's {current}")
 
     sections = re.split(r"^## .*$", block, flags=re.M)
     core = sections[1] if len(sections) > 1 else ""
@@ -82,8 +98,6 @@ def main(argv):
         path = os.path.join(root, log)
         if not os.path.isfile(path):
             continue
-        if not base:
-            found.append("_log.md: at the root, to be moved to _ref/_log.md")
         for target in links(open(path, encoding="utf-8").read()):
             if not os.path.exists(os.path.normpath(os.path.join(root, base, target))):
                 found.append(f"{log}: broken link to {target}")
