@@ -33,7 +33,7 @@ _issues/      pending items, only in a project without GitHub
 | save something said in the conversation ("salva isso") | `references/save.md` |
 | digest the files in `_in/` ("digere os arquivos") | `references/digest.md` |
 | check the whole wiki ("checa o wiki") | `references/check.md` |
-| update the wiki to the current format ("atualiza o wiki") | `references/update.md` |
+| update the wiki to the current format ("atualiza o wiki", with no new content to bring in) | `references/update.md` |
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
 | research something for the project ("pesquisa…") | `references/research.md` |
 
