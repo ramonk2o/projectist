@@ -21,7 +21,7 @@ Log each item created or closed in `_ref/_log.md`.
 
 ## Closing
 
-When digestion brings what an open item was waiting for (read the open files in `_issues/`, or `gh issue list --state open`), close it and say so; when only part of it came, leave it open and say what's still missing. To close: on GitHub, `gh issue close` with a comment naming the reference; in `_issues/`, set `status: closed` and add `closed: <today>`. A closed file stays.
+When digestion or a save brings what an open item was waiting for (read the open files in `_issues/`, or `gh issue list --state open`), close it and say so; when only part of it came, leave it open and say what's still missing. Where the reference carries the mark of a value that came, the value replaces it (digest and save do it). To close: on GitHub, `gh issue close` with a comment naming the reference; in `_issues/`, set `status: closed` and add `closed: <today>`. A closed file stays.
 
 ## Moving to GitHub
 
