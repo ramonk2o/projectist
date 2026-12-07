@@ -18,7 +18,7 @@ A piece is one line of the block (a core item, an index row, a marker), one of i
 ## How to judge each piece
 
 - **kept:** the same text, or the same meaning with only spacing changed, or a link rewritten so that from its new place it reaches the same file.
-- **changed:** both sides have it, but the text or a link's target differs.
+- **changed:** both sides have it, but the text or a link's target differs. For a changed paragraph of the block, also report as lost, quoted, each sentence of the before whose content the after no longer has.
 - **lost:** only the copy has it.
 - **added:** only the project has it now.
 
