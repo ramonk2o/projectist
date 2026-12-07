@@ -66,6 +66,14 @@ sources: [_src/2026-11-20_exame-sangue.pdf, _src/2026-11-27_conversation-vitamin
 See also: [Exames](exames.md)
 ```
 
+A value that a source or the user refers to without giving gets a mark in the wiki's language, with where it might be, never a guess:
+
+```markdown
+- Colesterol HDL: (faltando: citado no laudo de outubro, que não veio)
+```
+
+The mark's word follows the wiki's language (`missing` in English), so it is not a fixed name. In a table it goes in the value's cell. When the value arrives, it replaces the mark.
+
 One reference per subject, never per source. When the difference matters, separate facts, decisions (with the why) and preferences under their own headings: they age differently. "See also" uses plain Markdown links to neighboring references, never `[[wikilinks]]`.
 
 **Index row** (in the block's table): when to read the reference, as the words a conversation would use, not a summary of it.

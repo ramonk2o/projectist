@@ -15,8 +15,9 @@ The user asked to keep something said in the conversation ("salva isso"). Save i
    <what was said: the user's exact words when they matter, otherwise a faithful summary of the exchange>
    ```
 
-5. **Write the reference:** create it or add to it, rewriting what was said as reference text, not a quote. Add the note to `sources` and set `updated` to today. When the new version won in step 3, replace the old statement. Link a new reference from its neighbors' "See also" and back.
+5. **Write the reference:** create it or add to it, rewriting what was said as reference text, not a quote. A value the user refers to without giving gets the mark (SKILL.md, Formats), and one given now replaces its mark. Add the note to `sources` and set `updated` to today. When the new version won in step 3, replace the old statement. Link a new reference from its neighbors' "See also" and back.
 6. **Update the index:** a row for a new reference; for an existing one, add trigger words a conversation about the new content would use.
 7. **Log it** in `_ref/_log.md`: date, what was saved, which reference.
 8. **Core:** if it meets the core criterion, propose it as a core item linking to the reference you wrote it in, and, when the core already has 10, which item leaves (SKILL.md, Core).
-9. **Report** in a few lines: what was saved, in which reference and note, the old version it replaced, any core proposal, and any saved statement the new one puts in doubt without contradicting it (left unchanged).
+9. **Offer each mark you wrote** as a pending item (`pending.md`), unless an open one already covers it, and close the one a value just given was waiting for (`pending.md`, Closing).
+10. **Report** in a few lines: what was saved, in which reference and note, the old version it replaced, any core proposal, the marks and pending items offered, and any saved statement the new one puts in doubt without contradicting it (left unchanged).
