@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
+Wikis carry their format and "atualiza o wiki" brings an older one up to date, checked by a new judge; every core rule now links to the reference that states it, and missing values are marked instead of guessed.
+
 ### Added
 
 - wiki: the block carries its format (`<!-- projectist:format N -->`, after the language line), and "atualiza o wiki" brings an older wiki up to the current one. It copies the block and `_ref/` to `_tmp/` first, applies each format change, and a new read-only agent, `update-judge`, compares before and after, naming each sentence a rewritten paragraph of the block lost; what it finds is fixed, at most in two rounds, and what's still wrong restores the copy, with or without Git.
