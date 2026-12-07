@@ -14,6 +14,7 @@ applied to how the skills behave.
 
 ### Changed
 
+- wiki: the digest deletes from `_in/` a file identical byte for byte (same `shasum -a 256`) to one in `_src/`, adding no source and no reference text, and the report names the original it copies. A file that differs follows the normal flow.
 - wiki: the check script reports a wiki behind the current format instead of a `_log.md` at the root, and "checa o wiki" proposes the update instead of moving the log or replacing the block's last paragraph itself. New wikis are created at the current format.
 - wiki: each core item now ends with a link to the reference that states its rule, so a rule enters the core only once a reference holds it, still on the user's yes. When the core would pass 10 items, save and digest propose which ones leave, keeping health or legal restrictions first, then decisions. The check script reports a core item with no link to `_ref/`, the checker reports a serious rule a reference states that the core lacks, and "atualiza o wiki" adds the links to an older wiki (format 3), proposing to write first a rule no reference states.
 - wiki: the check script also reports a reference's source that doesn't exist, a "See also" link without its link back, and a file in `_src/` that no reference lists in `sources`; the checker leaves them to the script, and "checa o wiki" proposes their fix.
