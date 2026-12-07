@@ -1,5 +1,6 @@
 ---
 updated: 2026-11-20
+sources: [_src/2026-11-22_conversation.md]
 ---
 # Cardiologista
 
