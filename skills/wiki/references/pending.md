@@ -1,6 +1,6 @@
 # Pending items
 
-A pending item is something the project still needs ("anota aí que eu preciso adicionar os exames depois"). The user's request is the yes: create it without asking again. An item the skill offered (in digestion or the check) is created only after the user's yes.
+A pending item is something the project still needs ("anota aí que eu preciso adicionar os exames depois"). The user's request is the yes: create it without asking again. An item the skill offered (in digestion, a save or the check) is created only after the user's yes.
 
 ## One item per missing thing
 
