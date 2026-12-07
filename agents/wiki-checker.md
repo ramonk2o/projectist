@@ -25,7 +25,7 @@ Read the block, every reference, and the sources a reference cites when you need
 - **Core:** a rule a reference states whose omission could cause a serious error (a restriction, an allergy, a decision that can't be contradicted) and that the core lacks.
 - **Gaps:** something the wiki cites but doesn't have (a report, an exam, a document), that could become a pending item. Skip it when an open pending item already covers it.
 
-Leave out what a script already checks: index entries, broken links, file sizes, the core's length and links and files in `_in/`. Leave out style and wording.
+Leave out what a script already checks: index entries, broken links, file sizes, the core's length and links, files in `_in/`, `sources` that don't exist, a "See also" link without its link back, and files in `_src/` that no reference lists in `sources`. Leave out style and wording.
 
 ## How to report
 

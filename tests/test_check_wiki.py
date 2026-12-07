@@ -149,6 +149,30 @@ class CheckWiki(unittest.TestCase):
         self.assertIn("_log.md: broken link to _ref/gone.md", out)
         self.assertNotIn("broken link to _ref/a.md", out)
 
+    def test_sources_exist(self):
+        build(self.root, refs={
+            "a": "---\nupdated: 2026-11-27\nsources: [_src/x.md, _src/gone.pdf]\n---\n# A\n",
+            "b": "---\nsources:\n  - _src/x.md\n  - _src/lost.md\n---\n# B\n",
+        }, rows=("a", "b"))
+        open(os.path.join(self.root, "_src", "x.md"), "w").close()
+        self.assertEqual(run(self.root), (1, "_ref/a.md: source _src/gone.pdf doesn't exist\n_ref/b.md: source _src/lost.md doesn't exist\n"))
+        self.assertEqual(run(self.root, "_ref/b.md"), (1, "_ref/b.md: source _src/lost.md doesn't exist\n"))
+
+    def test_see_also_links_back(self):
+        refs = {"a": "# A\n\nSee also: [B](b.md), [C](c.md)\n", "b": "# B\n", "c": "# C\n\nSee also: [A](a.md)\n", "d": "# D\n"}
+        build(self.root, refs=refs, rows=("a", "b", "c", "d"))
+        self.assertEqual(run(self.root), (1, '_ref/a.md: "See also" links to b.md, which doesn\'t link back\n'))
+        self.assertEqual(run(self.root, "_ref/b.md")[1], '_ref/a.md: "See also" links to b.md, which doesn\'t link back\n')
+        self.assertEqual(run(self.root, "_ref/d.md"), (0, "wiki ok\n"))
+
+    def test_uncited_originals(self):
+        build(self.root, refs={"a": "---\nsources: [_src/cited.pdf]\n---\n# A\n"})
+        for name in ("cited.pdf", "2026-11-20_old.pdf", ".DS_Store"):
+            open(os.path.join(self.root, "_src", name), "w").close()
+        expected = (1, "_src/2026-11-20_old.pdf: no reference cites it in sources\n")
+        self.assertEqual(run(self.root), expected)
+        self.assertEqual(run(self.root, "_ref/a.md"), expected)
+
     def test_format_stamp(self):
         current = current_format()
         build(self.root, stamp=None)

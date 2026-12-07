@@ -4,8 +4,11 @@
 Usage: check_wiki.py <project-dir> [reference ...]
 Files in _ref/ starting with _ (the log, _ref/_log.md) are not references.
 With references (paths relative to the project, e.g. _ref/exames.md), only
-those get the size and link checks; the format, index, core, folder and _in/
-checks always run. The current format is the last "## Format N" heading of
+those get the size, link, sources and "See also" checks (a link back is
+checked in both directions of a pair with one of them); the format, index,
+core, folder, _in/ and _src/ checks always run. A reference's sources are
+paths relative to the project; a file in _src/ that no reference lists in its
+sources is reported. The current format is the last "## Format N" heading of
 references/format-changes.md; a block without a format line is format 0.
 From format 3, each core item links to a reference in _ref/.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
@@ -34,6 +37,34 @@ def links(text):
         if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("#"):
             continue
         yield target.split("#")[0]
+
+
+def sources(text):
+    """The paths listed in a reference's front matter `sources`, inline or as a list."""
+    match = re.match(r"---\n(.*?)\n---", text, re.S)
+    if not match:
+        return []
+    found, in_list = [], False
+    for line in match.group(1).splitlines():
+        key = re.match(r"sources:\s*(.*)$", line)
+        if key:
+            value = key.group(1).strip()
+            in_list = not value
+            found += [v.strip().strip("'\"") for v in value.strip("[]").split(",") if v.strip()]
+        elif in_list and line.strip().startswith("- "):
+            found.append(line.strip()[2:].strip().strip("'\""))
+        else:
+            in_list = False
+    return found
+
+
+def see_also(text):
+    """The references a reference's "See also" line links to, as paths relative to the project."""
+    targets = set()
+    for line in text.splitlines():
+        if line.strip().startswith("See also"):
+            targets |= {os.path.normpath(os.path.join("_ref", t)) for t in links(line)}
+    return targets
 
 
 def main(argv):
@@ -90,15 +121,24 @@ def main(argv):
     for ref in refs:
         if ref not in indexed:
             found.append(f"{ref}: not in the index")
+    texts = {ref: open(os.path.join(root, ref), encoding="utf-8").read() for ref in refs}
+    neighbors = {ref: see_also(texts[ref]) for ref in refs}
     for ref in refs:
         if only and ref not in only:
             continue
-        lines = open(os.path.join(root, ref), encoding="utf-8").read().splitlines()
+        lines = texts[ref].splitlines()
         if len(lines) > MAX_REF_LINES:
             found.append(f"{ref}: {len(lines)} lines, over {MAX_REF_LINES}")
-        for target in links("\n".join(lines)):
+        for target in links(texts[ref]):
             if not os.path.exists(os.path.normpath(os.path.join(root, "_ref", target))):
                 found.append(f"{ref}: broken link to {target}")
+        for source in sources(texts[ref]):
+            if not os.path.exists(os.path.join(root, os.path.normpath(source))):
+                found.append(f"{ref}: source {source} doesn't exist")
+    for ref in refs:
+        for other in sorted(neighbors[ref] & set(refs)):
+            if ref not in neighbors[other] and (not only or ref in only or other in only):
+                found.append(f"{ref}: \"See also\" links to {os.path.basename(other)}, which doesn't link back")
 
     for log, base in (("_ref/_log.md", "_ref"), ("_log.md", "")):
         path = os.path.join(root, log)
@@ -113,6 +153,14 @@ def main(argv):
             found.append(f"{d}/: missing")
         elif not os.path.isfile(os.path.join(root, d, ".gitkeep")):
             found.append(f"{d}/.gitkeep: missing")
+
+    cited = {os.path.normpath(s) for ref in refs for s in sources(texts[ref])}
+    src_dir = os.path.join(root, "_src")
+    if os.path.isdir(src_dir):
+        for name in sorted(os.listdir(src_dir)):
+            path = os.path.join("_src", name)
+            if name not in IGNORED and not any(c == path or c.startswith(path + os.sep) for c in cited):
+                found.append(f"{path}: no reference cites it in sources")
 
     in_dir = os.path.join(root, "_in")
     if os.path.isdir(in_dir):

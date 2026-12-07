@@ -11,4 +11,4 @@ sources: [_src/2026-11-22_conversation.md]
 - Leite: uso bebida de aveia. Queijo: só os sem lactose, e com moderação por causa do sódio.
 - Jantar ideal termina até as 20h (ajuda no sono, ver [Sono](sono.md)).
 
-See also: [Exames](exames.md)
+See also: [Exames](exames.md), [Sono](sono.md)
