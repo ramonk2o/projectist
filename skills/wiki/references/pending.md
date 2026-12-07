@@ -1,6 +1,10 @@
 # Pending items
 
-A pending item is something the project still needs ("anota aí que eu preciso adicionar os exames depois"). The user's request is the yes: create it without asking again. An item the skill offered (in digestion or the check) is created only after the user's yes.
+A pending item is something the project still needs ("anota aí que eu preciso adicionar os exames depois"). The user's request is the yes: create it without asking again. An item the skill offered (in digestion, a save or the check) is created only after the user's yes.
+
+## One item per missing thing
+
+Digestion, a save and the check offer one pending item per missing thing, leaving out what an open item already covers. A cited document and the marks whose values it would bring are one item, titled with the document, its text saying where the document was cited and which marks it fills. A mark with no such document, and a cited document that fills no mark, are items of their own.
 
 ## Where it goes
 
