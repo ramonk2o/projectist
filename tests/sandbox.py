@@ -25,7 +25,7 @@ WIKIS = os.path.join(REPO, "tests", "wikis")
 BASE = os.path.expanduser("~/.projectist-tests")
 TOOLS = (
     "Read,Write,Edit,Glob,Grep,Skill,Agent,WebSearch,WebFetch,"
-    "Bash(ls *),Bash(mkdir *),Bash(mv *),Bash(date*),Bash(python3 *),Bash(git remote*)"
+    "Bash(ls *),Bash(mkdir *),Bash(mv *),Bash(cp *),Bash(date*),Bash(python3 *),Bash(git remote*)"
 )
 
 

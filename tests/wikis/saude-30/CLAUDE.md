@@ -2,6 +2,7 @@
 
 <!-- projectist:inicio -->
 <!-- projectist:idioma pt-BR -->
+<!-- projectist:format 2 -->
 Este projeto guarda o contexto da minha saúde.
 
 ## Núcleo (sempre vale)

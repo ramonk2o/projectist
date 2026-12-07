@@ -6,6 +6,6 @@
    - `LANGUAGE`: the wiki's language as a tag (`pt-BR`, `en`);
    - `OPENING`: one or two sentences on what the project is, from the answer.
 
-   Keep the two markers, the format of the language line, `YYYY-mm-dd` and the order of the sections. The core and the index start empty.
+   Keep the two markers, the form of the language line, the format line as it is, `YYYY-mm-dd` and the order of the sections. The core and the index start empty.
 4. Add the block at the end of the project's CLAUDE.md, after a blank line, or create CLAUDE.md with only the block.
 5. Tell the user what you created, in a short list, and how the wiki grows: files dropped in `_in/` and digested, and "salva isso" in a conversation.

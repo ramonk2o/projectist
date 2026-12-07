@@ -1,17 +1,27 @@
 """Tests for skills/wiki/scripts/check_wiki.py. Run: python3 -m unittest discover tests"""
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
-SCRIPT = os.path.join(os.path.dirname(__file__), "..", "skills", "wiki", "scripts", "check_wiki.py")
+WIKI = os.path.join(os.path.dirname(__file__), "..", "skills", "wiki")
+SCRIPT = os.path.join(WIKI, "scripts", "check_wiki.py")
+
+
+def current_format():
+    with open(os.path.join(WIKI, "references", "format-changes.md"), encoding="utf-8") as f:
+        text = f.read()
+    return int(re.findall(r"^## Format (\d+)$", text, re.M)[-1])
+
 
 BLOCK = """# Projeto
 
 <!-- projectist:inicio -->
 <!-- projectist:idioma pt-BR -->
+{stamp}
 Um projeto de teste.
 
 ## Núcleo (sempre vale)
@@ -31,12 +41,15 @@ Ofereça salvar.
 """
 
 
-def build(root, core=3, rows=("a",), refs=None, inbox=()):
+def build(root, core=3, rows=("a",), refs=None, inbox=(), stamp="current"):
     refs = refs if refs is not None else {"a": "# A\n\nSee also: [A](a.md)\n"}
     for d in ("_in", "_tmp", "_src", "_ref"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
         open(os.path.join(root, d, ".gitkeep"), "w").close()
+    if stamp == "current":
+        stamp = current_format()
     text = BLOCK.format(
+        stamp="" if stamp is None else f"<!-- projectist:format {stamp} -->",
         core="\n".join(f"- item {i}" for i in range(core)),
         rows="\n".join(f"| {r} | [{r}.md](_ref/{r}.md) |" for r in rows),
     )
@@ -133,9 +146,23 @@ class CheckWiki(unittest.TestCase):
         open(os.path.join(self.root, "_log.md"), "w").write("- [A](_ref/a.md), [B](_ref/gone.md)\n")
         code, out = run(self.root)
         self.assertEqual(code, 1)
-        self.assertIn("_log.md: at the root, to be moved to _ref/_log.md", out)
         self.assertIn("_log.md: broken link to _ref/gone.md", out)
         self.assertNotIn("broken link to _ref/a.md", out)
+
+    def test_format_stamp(self):
+        current = current_format()
+        build(self.root, stamp=None)
+        self.assertEqual(run(self.root), (1, f"CLAUDE.md: format 0 (no stamp), behind the current format {current}\n"))
+        build(self.root, stamp=current - 1)
+        self.assertEqual(run(self.root, "_ref/a.md"), (1, f"CLAUDE.md: format {current - 1}, behind the current format {current}\n"))
+        build(self.root, stamp=current + 1)
+        self.assertEqual(run(self.root), (1, f"CLAUDE.md: format {current + 1}, newer than this plugin's {current}\n"))
+
+    def test_templates_carry_current_format(self):
+        for name in ("block.md", "block.pt-BR.md"):
+            with open(os.path.join(WIKI, "assets", name), encoding="utf-8") as f:
+                text = f.read()
+            self.assertIn(f"<!-- projectist:idioma LANGUAGE -->\n<!-- projectist:format {current_format()} -->\n", text)
 
     def test_no_block(self):
         open(os.path.join(self.root, "CLAUDE.md"), "w").write("# só texto\n")

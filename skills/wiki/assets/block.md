@@ -1,5 +1,6 @@
 <!-- projectist:inicio -->
 <!-- projectist:idioma LANGUAGE -->
+<!-- projectist:format 2 -->
 OPENING
 
 ## Core (always applies)

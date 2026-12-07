@@ -10,7 +10,7 @@ Keeps a project's context in short reference files, one per subject, indexed in 
 ## The wiki
 
 ```
-CLAUDE.md     the block: opening, core, index, fixed instruction
+CLAUDE.md     the block: language, format, opening, core, index, fixed instruction
 _in/          files waiting to be digested
 _tmp/         working files: research, prototypes, downloads, drafts
 _src/         digested originals and notes, dated; never edited
@@ -33,6 +33,7 @@ _issues/      pending items, only in a project without GitHub
 | save something said in the conversation ("salva isso") | `references/save.md` |
 | digest the files in `_in/` ("digere os arquivos") | `references/digest.md` |
 | check the whole wiki ("checa o wiki") | `references/check.md` |
+| update the wiki to the current format ("atualiza o wiki", with no new content to bring in) | `references/update.md` |
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
 | research something for the project ("pesquisa…") | `references/research.md` |
 
@@ -44,7 +45,7 @@ _issues/      pending items, only in a project without GitHub
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence.
 - **Traceable:** every statement in a reference comes from a file listed in its `sources`. Nothing from memory or general knowledge.
 - **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted). One line each, at most 10 items. It enters only on the user's yes; log it.
-- **Log:** `_ref/_log.md`, which is not a reference: never index it. A wiki that still has `_log.md` at the root keeps writing there until the check moves it, so there is only one log.
+- **Log:** `_ref/_log.md`, which is not a reference: never index it. A wiki that still has `_log.md` at the root keeps writing there until the update moves it, so there is only one log.
 - **Size:** a reference has at most 120 lines. When an addition would pass that, split it into two subjects and update the index.
 
 ## Formats
