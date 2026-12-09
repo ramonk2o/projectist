@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-09
+
+Lines can hold only until a date: the wiki writes an `(until YYYY-MM-DD)` end, conversations ignore what expired, the wiki's actions remove it, and the check lists what's past due.
+
 ### Added
 
 - wiki: a statement or core item that holds only until a date ends with `(until YYYY-MM-DD)`, the last day of the period stated, never rounded up (`- Viagem a Itupeva na primeira semana de janeiro de 2027. (until 2027-01-07)`). Save writes it when the user gives an end, and asks for the date in one sentence when the end is vague ("por umas semanas"); digest writes it for a validity the document states. Conversations ignore a line whose date has passed, and the wiki's actions remove it when they read it, without asking (the check only proposes it, and the update leaves it): the note stays in `sources`, index words only the removed line needed leave its row, one action's removals are logged in one line and reported in one line, and a reference left empty is deleted with its index row and links, it and its sources marked `(expired)` in the log so the check reports neither old log links to it as broken nor its sources as uncited. The block's last paragraph says so (format 4), and "atualiza o wiki" replaces it in an older wiki.
