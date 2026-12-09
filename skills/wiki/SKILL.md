@@ -44,13 +44,14 @@ _issues/      pending items, only in a project without GitHub
 - **`.gitkeep`:** `_in/`, `_tmp/`, `_src/` and `_ref/` each keep an empty `.gitkeep`, so Git tracks them while empty. Never move or delete it, and never count it as a file of the folder. When a flow needs one of these folders and it's missing, create it with its `.gitkeep`.
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence.
 - **Traceable:** every statement in a reference comes from a file listed in its `sources`. Nothing from memory or general knowledge.
-- **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted) and a reference already states it, so an item that leaves the core stays in the wiki. At most 10 items: when proposals would pass that, propose which items leave, new or already in the core, keeping health or legal restrictions first, then decisions, then the rest. An item enters or leaves only on the user's yes; log it.
+- **Core:** propose an item only when forgetting it would cause a serious error (a restriction, an allergy, a decision that can't be contradicted) and a reference already states it, so an item that leaves the core stays in the wiki. At most 10 items: when proposals would pass that, propose which items leave, new or already in the core, keeping health or legal restrictions first, then decisions, then the rest. An item enters or leaves only on the user's yes, except an expired one (Expired lines); log it.
 - **Log:** `_ref/_log.md`, which is not a reference: never index it. A wiki that still has `_log.md` at the root keeps writing there until the update moves it, so there is only one log.
+- **Expired lines:** when an action reads a reference or the core, it first removes each line, or core item, whose `until` date (Formats) is before today, so an expired line is never a conflict. The check and the update don't remove them: the check changes nothing without the user's yes, and the update changes only the format. Keep the note in `sources`, set the reference's `updated` to today, log each removal in `_ref/_log.md`, and report the removals in one line. A reference left with no statements is deleted, with its index row and the "See also" links to it, and the deletion is logged naming its notes; while a core item links to it after expired core items are removed, keep it and say so in the report. No yes is needed: the note in `_src/` and the log keep the history.
 - **Size:** a reference has at most 120 lines. When an addition would pass that, split it into two subjects and update the index.
 
 ## Formats
 
-Write every fixed name in English, whatever the wiki's language: a reference's `updated` and `sources` keys and its "See also" line, the file prefixes, keys and values the flows give, and the `_issues/ → GitHub: offered.` log line. Titles and content follow the wiki's language.
+Write every fixed name in English, whatever the wiki's language: a reference's `updated` and `sources` keys and its "See also" line, the file prefixes, keys and values the flows give, the `until` mark, and the `_issues/ → GitHub: offered.` log line. Titles and content follow the wiki's language.
 
 **Reference** (`_ref/<subject>.md`, a short lowercase slug):
 
@@ -74,6 +75,12 @@ A value that a source or the user refers to without giving gets a mark in the wi
 
 The mark's word follows the wiki's language (`missing` in English), so it is not a fixed name. In a table it goes in the value's cell. When the value arrives, it replaces the mark.
 
+A statement, or a core item, that holds only until a date ends with the `until` mark, dated the last day of the period stated, never rounded up. It is expired when its date is before today:
+
+```markdown
+- Viagem a Itupeva na primeira semana de janeiro de 2027. (until 2027-01-07)
+```
+
 One reference per subject, never per source. When the difference matters, separate facts, decisions (with the why) and preferences under their own headings: they age differently. "See also" uses plain Markdown links to neighboring references, never `[[wikilinks]]`.
 
 **Index row** (in the block's table): when to read the reference, as the words a conversation would use, not a summary of it.
@@ -82,7 +89,7 @@ One reference per subject, never per source. When the difference matters, separa
 | comida, receitas, lanches, dieta | [alimentacao.md](_ref/alimentacao.md) |
 ```
 
-**Core item** (in the block's core): the rule in one line, ending with a link to the reference that states it, titled as that reference.
+**Core item** (in the block's core): the rule in one line, ending with a link to the reference that states it, titled as that reference, then the `until` mark when the rule holds only until a date.
 
 ```markdown
 - Intolerância à lactose: nunca sugerir laticínios sem uma alternativa sem lactose ([Alimentação](_ref/alimentacao.md))
