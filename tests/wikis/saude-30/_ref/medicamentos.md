@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-10
+updated: 2026-11-22
 sources: [_src/2026-11-22_conversation.md, _src/2026-11-22_conversation-amoxicilina.md]
 ---
 # Medicamentos
