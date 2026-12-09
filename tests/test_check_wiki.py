@@ -174,6 +174,24 @@ class CheckWiki(unittest.TestCase):
         self.assertEqual(run(self.root), expected)
         self.assertEqual(run(self.root, "_ref/a.md"), expected)
 
+    def test_expired_note_in_log(self):
+        build(self.root, refs={"a": "---\nsources: [_src/cited.pdf]\n---\n# A\n"})
+        for name in ("cited.pdf", "trip.md", "other.md"):
+            open(os.path.join(self.root, "_src", name), "w").close()
+        with open(os.path.join(self.root, "_ref", "_log.md"), "a") as f:
+            f.write("- 2026-12-09: viagem salva em [Viagem](trip.md).\n"
+                    "- 2027-01-08: [Viagem](trip.md) (expired) excluída, nota [trip.md](../_src/trip.md) (expired).\n"
+                    "- 2027-01-09: outra digerida, [other.md](../_src/other.md), em [Gone](gone.md).\n")
+        self.assertEqual(run(self.root), (1, "_ref/_log.md: broken link to gone.md\n_src/other.md: no reference cites it in sources\n"))
+
+    def test_expired_note_in_root_log(self):
+        build(self.root, refs={"a": "---\nsources: [_src/cited.pdf]\n---\n# A\n"}, stamp=1)
+        for name in ("cited.pdf", "trip.md"):
+            open(os.path.join(self.root, "_src", name), "w").close()
+        os.remove(os.path.join(self.root, "_ref", "_log.md"))
+        open(os.path.join(self.root, "_log.md"), "w").write("- 2027-01-08: Viagem excluída, nota [trip.md](_src/trip.md) (expired).\n")
+        self.assertNotIn("_src/trip.md", run(self.root)[1])
+
     def test_format_stamp(self):
         current = current_format()
         build(self.root, stamp=None)

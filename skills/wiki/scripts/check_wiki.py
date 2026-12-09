@@ -10,8 +10,12 @@ index, core, folder, _in/ and _src/ checks always run. A line of a reference,
 or a core item, ending in (until YYYY-MM-DD) with a date before today is
 reported as expired, with its file and line number. A reference's sources are
 paths relative to the project; a file in _src/ that no reference lists in its
-sources is reported. The current format is the last "## Format N" heading of
-references/format-changes.md; a block without a format line is format 0.
+sources is reported, unless the log links it followed by (expired): a source of
+a reference deleted when all its lines expired. A broken link in the log is
+reported, unless the log links its target followed by (expired) somewhere: such
+a reference was deleted on purpose. The current format is the last
+"## Format N" heading of references/format-changes.md; a block without a
+format line is format 0.
 From format 3, each core item links to a reference in _ref/.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
 """
@@ -26,6 +30,7 @@ CORE_LINKS = 3  # the format from which each core item links to its reference
 FOLDERS = ("_in", "_tmp", "_src", "_ref")
 IGNORED = {".DS_Store", "Thumbs.db", ".gitkeep"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+EXPIRED_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)\s*\(expired\)")
 STAMP = re.compile(r"<!-- projectist:format (\d+) -->")
 UNTIL = re.compile(r"\(until (\d{4}-\d{2}-\d{2})\)\s*$")
 CHANGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "format-changes.md")
@@ -162,12 +167,14 @@ def main(argv):
             if ref not in neighbors[other] and (not only or ref in only or other in only):
                 found.append(f"{ref}: \"See also\" links to {os.path.basename(other)}, which doesn't link back")
 
-    for log, base in (("_ref/_log.md", "_ref"), ("_log.md", "")):
-        path = os.path.join(root, log)
-        if not os.path.isfile(path):
-            continue
-        for target in links(open(path, encoding="utf-8").read()):
-            if not os.path.exists(os.path.normpath(os.path.join(root, base, target))):
+    logs = [(log, base, open(os.path.join(root, log), encoding="utf-8").read())
+            for log, base in (("_ref/_log.md", "_ref"), ("_log.md", ""))
+            if os.path.isfile(os.path.join(root, log))]
+    kept = {os.path.normpath(os.path.join(base, t)) for _, base, text in logs for t in EXPIRED_LINK.findall(text)}
+    for log, base, text in logs:
+        for target in links(text):
+            path = os.path.normpath(os.path.join(base, target))
+            if path not in kept and not os.path.exists(os.path.join(root, path)):
                 found.append(f"{log}: broken link to {target}")
 
     for d in FOLDERS:
@@ -176,7 +183,7 @@ def main(argv):
         elif not os.path.isfile(os.path.join(root, d, ".gitkeep")):
             found.append(f"{d}/.gitkeep: missing")
 
-    cited = {os.path.normpath(s) for ref in refs for s in sources(texts[ref])}
+    cited = {os.path.normpath(s) for ref in refs for s in sources(texts[ref])} | kept
     src_dir = os.path.join(root, "_src")
     if os.path.isdir(src_dir):
         for name in sorted(os.listdir(src_dir)):
