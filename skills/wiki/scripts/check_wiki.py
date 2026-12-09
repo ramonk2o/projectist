@@ -4,9 +4,11 @@
 Usage: check_wiki.py <project-dir> [reference ...]
 Files in _ref/ starting with _ (the log, _ref/_log.md) are not references.
 With references (paths relative to the project, e.g. _ref/exames.md), only
-those get the size, link, sources and "See also" checks (a link back is
-checked in both directions of a pair with one of them); the format, index,
-core, folder, _in/ and _src/ checks always run. A reference's sources are
+those get the size, link, sources, expired-line and "See also" checks (a link
+back is checked in both directions of a pair with one of them); the format,
+index, core, folder, _in/ and _src/ checks always run. A line of a reference,
+or a core item, ending in (until YYYY-MM-DD) with a date before today is
+reported as expired, with its file and line number. A reference's sources are
 paths relative to the project; a file in _src/ that no reference lists in its
 sources is reported. The current format is the last "## Format N" heading of
 references/format-changes.md; a block without a format line is format 0.
@@ -16,6 +18,7 @@ Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
 import os
 import re
 import sys
+from datetime import date
 
 START, END = "<!-- projectist:inicio -->", "<!-- projectist:fim -->"
 MAX_REF_LINES, MAX_CORE = 120, 10
@@ -24,12 +27,22 @@ FOLDERS = ("_in", "_tmp", "_src", "_ref")
 IGNORED = {".DS_Store", "Thumbs.db", ".gitkeep"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 STAMP = re.compile(r"<!-- projectist:format (\d+) -->")
+UNTIL = re.compile(r"\(until (\d{4}-\d{2}-\d{2})\)\s*$")
 CHANGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "format-changes.md")
 
 
 def current_format():
     formats = re.findall(r"^## Format (\d+)\s*$", open(CHANGES, encoding="utf-8").read(), re.M)
     return int(formats[-1]) if formats else 0
+
+
+def expired(line):
+    """Whether a line ends in an `until` mark dated before today."""
+    match = UNTIL.search(line)
+    try:
+        return bool(match) and date.fromisoformat(match.group(1)) < date.today()
+    except ValueError:
+        return False
 
 
 def links(text):
@@ -98,6 +111,12 @@ def main(argv):
         for item in core_items:
             if not any(os.path.normpath(t).startswith("_ref" + os.sep) for t in links(item)):
                 found.append(f"CLAUDE.md: core item with no link to _ref/: {item.strip()}")
+    heading = 0
+    for number, line in enumerate(block.splitlines(), text[:text.index(START)].count("\n") + 1):
+        if line.startswith("## "):
+            heading += 1
+        elif heading == 1 and line.strip().startswith("- ") and expired(line):
+            found.append(f"CLAUDE.md:{number}: expired core item: {line.strip()}")
 
     indexed = set()
     for line in block.splitlines():
@@ -129,6 +148,9 @@ def main(argv):
         lines = texts[ref].splitlines()
         if len(lines) > MAX_REF_LINES:
             found.append(f"{ref}: {len(lines)} lines, over {MAX_REF_LINES}")
+        for number, line in enumerate(lines, 1):
+            if expired(line):
+                found.append(f"{ref}:{number}: expired: {line.strip()}")
         for target in links(texts[ref]):
             if not os.path.exists(os.path.normpath(os.path.join(root, "_ref", target))):
                 found.append(f"{ref}: broken link to {target}")
