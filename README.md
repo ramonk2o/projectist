@@ -58,6 +58,8 @@ Material comes in three ways:
 
 Every note points back to where each fact came from. When a new source disagrees with an old one, Claude shows you both and asks which is right, instead of quietly overwriting.
 
+What holds only until a date ("I'll be in Itupeva the first week of January") is saved with its end date, and Claude ignores it once that date has passed; the next time the wiki reads that note, it removes it.
+
 ### Keep it tidy
 
 - **"note that the exam is missing"** keeps a pending item, as a GitHub issue if the project uses GitHub, or as a small file in `_issues/` if not.
