@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 
 WIKI = os.path.join(os.path.dirname(__file__), "..", "skills", "wiki")
 SCRIPT = os.path.join(WIKI, "scripts", "check_wiki.py")
@@ -191,6 +192,18 @@ class CheckWiki(unittest.TestCase):
         self.assertEqual(run(self.root), (1, "CLAUDE.md: broken link to _ref/gone.md\n"))
         build(self.root, core=1, core_link=None, stamp=2)
         self.assertNotIn("core item", run(self.root)[1])
+
+    def test_expired_lines(self):
+        today = date.today()
+        yesterday = today - timedelta(days=1)
+        build(self.root, core=2, refs={"a": f"# A\n\n- Viagem. (until {yesterday})\n- Obra. (until {today})\n- Mudança (until 2027-02-30)\n\nSee also: [A](a.md)\n"})
+        claude = os.path.join(self.root, "CLAUDE.md")
+        text = open(claude, encoding="utf-8").read().replace("- item 1 ([A](_ref/a.md))", f"- item 1 ([A](_ref/a.md)) (until {yesterday})")
+        open(claude, "w", encoding="utf-8").write(text)
+        self.assertEqual(run(self.root), (1,
+            f"CLAUDE.md:11: expired core item: - item 1 ([A](_ref/a.md)) (until {yesterday})\n"
+            f"_ref/a.md:3: expired: - Viagem. (until {yesterday})\n"))
+        self.assertNotIn("_ref/a.md:", run(self.root, "_ref/b.md")[1])
 
     def test_templates_carry_current_format(self):
         for name in ("block.md", "block.pt-BR.md"):

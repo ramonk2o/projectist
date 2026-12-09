@@ -63,7 +63,7 @@ What holds only until a date ("I'll be in Itupeva the first week of January") is
 ### Keep it tidy
 
 - **"note that the exam is missing"** keeps a pending item, as a GitHub issue if the project uses GitHub, or as a small file in `_issues/` if not.
-- **"check the wiki"** runs a full check: a script looks for broken links and missing pieces, and a separate reviewer that reads only the wiki (not your conversation) suggests what to merge, split, fix or fill in.
+- **"check the wiki"** runs a full check: a script looks for broken links, missing pieces and notes past their end date, and a separate reviewer that reads only the wiki (not your conversation) suggests what to merge, split, fix or fill in.
 - **"update the wiki"** brings a wiki made with an older version of projectist up to the current format. Claude copies the wiki to `_tmp/` first, and a separate reviewer compares before and after, so nothing is lost; if something still is, the copy goes back.
 
 ### What a note looks like
