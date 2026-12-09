@@ -10,7 +10,7 @@ index, core, folder, _in/ and _src/ checks always run. A line of a reference,
 or a core item, ending in (until YYYY-MM-DD) with a date before today is
 reported as expired, with its file and line number. A reference's sources are
 paths relative to the project; a file in _src/ that no reference lists in its
-sources is reported, unless the log links it followed by (expired): the note of
+sources is reported, unless the log links it followed by (expired): a source of
 a reference deleted when all its lines expired. The current format is the last "## Format N" heading of
 references/format-changes.md; a block without a format line is format 0.
 From format 3, each core item links to a reference in _ref/.
