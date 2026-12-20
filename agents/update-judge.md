@@ -1,6 +1,6 @@
 ---
 name: update-judge
-description: Independent, read-only comparison of a projectist wiki before and after a format update. Started by the wiki skill's update ("atualiza o wiki").
+description: Independent, read-only comparison of a projectist wiki before and after a format update. Started by the wiki skill's update ("atualiza o wiki") when a format change it applied moves content.
 tools: Read, Grep, Glob
 model: inherit
 ---
