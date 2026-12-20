@@ -32,6 +32,7 @@ _issues/      pending items, only in a project without GitHub
 | create the wiki | `references/create.md` |
 | save something said in the conversation ("salva isso") | `references/save.md` |
 | digest the files in `_in/` ("digere os arquivos") | `references/digest.md` |
+| keep a document pasted in the conversation or given as a link (an e-mail, a report) | `references/digest.md`, A pasted or linked document |
 | check the whole wiki ("checa o wiki") | `references/check.md` |
 | update the wiki to the current format ("atualiza o wiki", with no new content to bring in) | `references/update.md` |
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
