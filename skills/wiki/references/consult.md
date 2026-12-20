@@ -15,8 +15,8 @@ The user asks for another project's context from inside this one ("considera o q
 
 ## Answering
 
-After each fact that came from the sibling, name its project and reference, e.g. "(Saude, `_ref/alimentacao.md`)", so the user can tell it from this wiki's facts. When a fact is worth keeping here, offer to save it; on a yes, save it with `save.md`.
+After each fact that came from the sibling, name its project and reference, e.g. "(Saude, `_ref/alimentacao.md`)", so the user can tell it from this wiki's facts. When a fact is worth keeping here, offer to save it; on a yes, save it with `save.md`. The consult itself adds no line to this wiki's log.
 
 ## Closing this wiki
 
-When the user asks to close this wiki to consultation from other projects, set its block's consult line to `<!-- projectist:consult closed -->`, or to `open` to reopen it; a block without the line is open, so add it after the format line, or after the language line when there is none.
+When the user asks to close this wiki to consultation from other projects, set its block's consult line to `<!-- projectist:consult closed -->`, or to `open` to reopen it; a block without the line is open, so add it after the format line, or after the language line when there is none. Log the change.
