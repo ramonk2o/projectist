@@ -27,6 +27,10 @@ Log each item created or closed in `_ref/_log.md`.
 
 When digestion or a save brings what an open item was waiting for (read the open files in `_issues/`, or `gh issue list --state open`), close it and say so; when only part of it came, leave it open and say what's still missing. Where the reference carries the mark of a value that came, the value replaces it (digest and save do it). To close: on GitHub, `gh issue close` with a comment naming the reference; in `_issues/`, set `status: closed` and add `closed: <today>`. A closed file stays.
 
+## Listing
+
+When the user asks what's pending ("o que tá pendente?"), list the open items in the conversation, oldest first, one line each: its title, the day it was created and its link (an issue) or its path (a file in `_issues/`). Read the open files in `_issues/` and, when the project has GitHub, `gh issue list --state open --limit 500`; if `gh auth status` fails, say so and list what `_issues/` holds. With no open item, say so in one line. Write nothing, not even a log line, and close nothing.
+
 ## Moving to GitHub
 
 When a project with open items in `_issues/` gains a GitHub remote, offer once, in one line before the action you were asked for, to move them to issues, then go on with that action. Log the offer as `- <today>: _issues/ → GitHub: offered.`, exactly so, so it isn't repeated; look for that line in the log wherever it is, `_ref/_log.md` or, in an older wiki, `_log.md` at the root. On a yes, create one issue per open item, then close each file as above, adding a line with its issue's link.
