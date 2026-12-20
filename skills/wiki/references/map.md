@@ -12,7 +12,7 @@ Translate the heading, the paragraph and the table header into the wiki's langua
 <!-- projectist:map-start -->
 ## Sibling projects
 
-Folders here with a projectist wiki. When a conversation in another folder asks about one of these subjects, the projectist `wiki` skill consults that wiki, without writing to it; when a request only touches a subject, offer the consult in one sentence first.
+Folders here with a projectist wiki. When a conversation in another folder asks about one of these subjects, the projectist `wiki` skill consults that wiki, without writing to it; when a request only touches a subject and that wiki could change the answer, offer the consult in one sentence first, once per conversation.
 
 | Subject | Folder |
 |---|---|
@@ -24,5 +24,5 @@ A row's subject is the words a conversation would use for the project, as in an 
 
 ## Writing to it
 
-- **Adding a row:** when the parent's CLAUDE.md has no map, ask first, in one sentence naming that file, whether to add one so the projects beside this one find it by subject. On a yes, add the map at the end of that file, after a blank line, or create the file with only the map. On a no, write nothing there and say this wiki stays out of the map; only a check asks again. When the map exists, add the row without asking.
+- **Adding a row:** when the parent's CLAUDE.md has no map, ask first, in one sentence naming that file, whether to add one so the projects beside this one find it by subject. On a yes, add the map at the end of that file, after a blank line, or create the file with only the map. On a no, write nothing there and say this wiki stays out of the map; the no holds for this wiki, so only its check asks again, and creating another wiki under the same parent asks for its own row. When the map exists, add the row without asking.
 - **Removing a row:** remove only the row; the map stays, even empty.
