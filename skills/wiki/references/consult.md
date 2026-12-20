@@ -4,13 +4,14 @@ The user asks for another project's context from inside this one ("considera o q
 
 ## Finding the sibling
 
-- **By folder name:** list the folders under the parent folder whose CLAUDE.md has `<!-- projectist:inicio -->`, and match the name the user gave, ignoring case and accents ("Saude" finds `saúde/`). A folder named exactly that wins. When two could match, ask which, naming both, and stop until the user answers. When none does, say so and name the siblings that have a wiki.
+- **By folder name:** list the folders under the parent folder whose CLAUDE.md has `<!-- projectist:inicio -->`, and match the name the user gave, ignoring case and accents ("Saude" finds `saúde/`). A folder whose name is that name, so compared, wins over one that only contains it. When two could match, ask which, naming both, and stop until the user answers. When none does, say so and name the siblings that have a wiki.
 
 ## Reading it
 
-1. Read the sibling's block. When it has the line `<!-- projectist:consult closed -->`, read nothing else there: say the project is closed to consultation from other projects, and answer from this wiki alone.
+1. Read the sibling's block. When it has the line `<!-- projectist:consult closed -->`, use nothing from its block and read nothing else there: say the project is closed to consultation from other projects, and answer from this wiki alone.
 2. Read only the references whose index rows match the request, with paths relative to the sibling's folder. Skip each line and core item whose `until` date is before today, leaving it in place.
 3. Apply the sibling's core items that touch the request, as a conversation in that project would.
+4. Read this wiki's references for the request too, as its index says: the answer weighs both projects.
 
 ## Answering
 
@@ -18,4 +19,4 @@ After each fact that came from the sibling, name its project and reference, e.g.
 
 ## Closing this wiki
 
-When the user asks to close this wiki to consultation from other projects, set its block's consult line to `<!-- projectist:consult closed -->`, or to `open` to reopen it; a block without the line is open, so add it after the format line.
+When the user asks to close this wiki to consultation from other projects, set its block's consult line to `<!-- projectist:consult closed -->`, or to `open` to reopen it; a block without the line is open, so add it after the format line, or after the language line when there is none.
