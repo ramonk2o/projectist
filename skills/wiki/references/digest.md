@@ -4,7 +4,7 @@ The user asked to process what is in `_in/` ("digere os arquivos"). Everything t
 
 ## A pasted or linked document
 
-Text that came from elsewhere (an e-mail, a report, someone's message), pasted in the conversation or given as a link, is a document, whatever the user called it ("salva isso", "digere isso"). The user's own words stating something are a save (`save.md`). When you can't tell, take it as a document and say so in the report.
+Text that came from elsewhere (an e-mail, a report, someone's message), pasted in the conversation or given as a link, is a document, whatever the user called it ("salva isso", "digere isso"). The user's own words stating something, typed or pasted (a message they wrote), are a save (`save.md`). When you can't tell, take it as a document and say so in the report.
 
 - **A link:** open it only with a session tool that returns the document whole (Google Drive, Claude Docs), never one that returns a summary of a page. Without one, or when the tool returns only part of it, write nothing: ask for the file in `_in/` or the text pasted in the conversation, and stop.
 - **Write it** to `_in/<slug>.md`, a short lowercase slug of what it is (`email-orientadora`), adding `-2`, `-3` when the name exists: the text whole, as pasted or as the tool returned it, with nothing added, cut or summarized.
