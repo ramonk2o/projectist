@@ -1,6 +1,6 @@
 ---
 name: wiki
-description: "Keeps a project's wiki: short references by subject in _ref/, indexed in CLAUDE.md. Creates it, saves what was said, digests files in _in/, researches for it, notes pending items, checks it. E.g. 'salva isso', 'digere os arquivos', 'anota que falta o exame', 'checa o wiki'."
+description: "Keeps a project's wiki: short references by subject in _ref/, indexed in CLAUDE.md. Creates it, saves what was said, digests files in _in/, researches, notes and lists pending items, checks it. E.g. 'salva isso', 'digere os arquivos', 'anota que falta o exame', 'o que tá pendente?', 'checa o wiki'."
 ---
 
 # Wiki
@@ -23,7 +23,7 @@ _issues/      pending items, only in a project without GitHub
 1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked once the user answers.
 2. Read the block. Its language line gives the wiki's language: write every file and talk to the user in it, even when a source arrives in another language.
 3. Read the references the action will touch.
-4. If `_issues/` has open items, `git remote -v` shows GitHub and the log has no `_issues/ → GitHub` line, offer to move them (`references/pending.md`, Moving to GitHub).
+4. Unless the user only asks to see the pending items, if `_issues/` has open items, `git remote -v` shows GitHub and the log has no `_issues/ → GitHub` line, offer to move them (`references/pending.md`, Moving to GitHub).
 
 ## Actions
 
@@ -36,6 +36,7 @@ _issues/      pending items, only in a project without GitHub
 | check the whole wiki ("checa o wiki") | `references/check.md` |
 | update the wiki to the current format ("atualiza o wiki", with no new content to bring in) | `references/update.md` |
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
+| see the open pending items ("o que tá pendente?") | `references/pending.md`, Listing |
 | research something for the project ("pesquisa…") | `references/research.md` |
 
 ## Rules for every action
