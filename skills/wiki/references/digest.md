@@ -6,13 +6,13 @@ The user asked to process what is in `_in/` ("digere os arquivos"). Everything t
 
 Text that came from elsewhere (an e-mail, a report, someone's message), pasted in the conversation or given as a link, is a document, whatever the user called it ("salva isso", "digere isso"). The user's own words stating something are a save (`save.md`). When you can't tell, take it as a document and say so in the report.
 
-- **A link:** open it only with a session tool that returns the document whole (Google Drive, Claude Docs). Without one, or when the tool returns only part of it, write nothing: ask for the file in `_in/` or the text pasted in the conversation, and stop.
+- **A link:** open it only with a session tool that returns the document whole (Google Drive, Claude Docs), never one that returns a summary of a page. Without one, or when the tool returns only part of it, write nothing: ask for the file in `_in/` or the text pasted in the conversation, and stop.
 - **Write it** to `_in/<slug>.md`, a short lowercase slug of what it is (`email-orientadora`), adding `-2`, `-3` when the name exists: the text whole, as pasted or as the tool returned it, with nothing added, cut or summarized.
 - **Digest that file alone** with the steps below. Its log line says it was pasted, or gives the link.
 
 ## Steps
 
-1. **List `_in/`.** When it's empty, say so and stop. Read each file. A file you can't read stays in `_in/`, named in the report.
+1. **List `_in/`,** or take only the file to digest alone (above). When it's empty, say so and stop. Read each file. A file you can't read stays in `_in/`, named in the report.
 2. **Drop copies.** Compare each file's `shasum -a 256` with those of the files in `_src/`. One that matches is a copy of that original: delete it from `_in/`, take it no further, and name the `_src/` file it copies in the report, without a log line. When no file is left, go to the report. A file that differs follows the steps below, even when its name is the same.
 3. **Group by subject,** choosing each subject as save does (`save.md`, step 2): what one file brings may go to several references, and several files on one subject go to one reference. Read the references each group touches, and the core.
 4. **Check for conflicts** with the references and the core. Show each contradiction with both versions and their sources, and ask which holds; until the user answers, leave that statement out, digest the rest, and write it once they answer. A newer dated value of something that changes over time (an exam result, a weight) isn't a contradiction: add it with its date, keeping the earlier one.
