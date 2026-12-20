@@ -4,7 +4,7 @@ A pending item is something the project still needs ("anota aí que eu preciso a
 
 ## One item per missing thing
 
-Digestion, a save and the check offer one pending item per missing thing, leaving out what an open item already covers. A cited document and the marks whose values it would bring are one item, titled with the document, its text saying where the document was cited and which marks it fills. A mark with no such document, and a cited document that fills no mark, are items of their own.
+Digestion, a save and the check offer one pending item per missing thing, leaving out what an open item already covers. A cited document and the marks whose values it would bring are one item, titled with the document, its text saying where the document was cited and which marks it fills. A mark with no such document, and a cited document that fills no mark, are items of their own. So are an unsure statement a digest left out, its text the statement, its source and the question that confirms it, and a conflict waiting for an answer, its text both versions with their sources. When the user answers before saying yes to the item, it isn't created: the conflict's answer is written as digest does (`digest.md`, step 4), and a confirmation is saved (`save.md`).
 
 ## Where it goes
 

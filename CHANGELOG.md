@@ -12,6 +12,10 @@ applied to how the skills behave.
 
 - wiki: a document pasted in the conversation or given as a link (an e-mail, a report, someone's message) is written whole to `_in/` and digested alone, so its original stays in `_src/`, instead of being saved as a conversation note; the user's own words are still saved, and in doubt it is taken as a document and the report says so. A link is opened only with a tool that returns the document whole (Google Drive, Claude Docs); otherwise nothing is written and the wiki asks for the file or the pasted text. Other files waiting in `_in/` stay there and are named in the report, after research too.
 
+### Changed
+
+- wiki: a digest no longer writes what a document doesn't state for sure ("a confirmar", "talvez") as a statement: it offers it as a pending item with the question that confirms it, and offers each contradiction still waiting for an answer the same way, so neither is lost when the conversation ends. A date the document gives relative to itself ("até o fim do ano") is counted from the document's own date, not today.
+
 ## [0.5.0] - 2026-12-09
 
 Lines can hold only until a date: the wiki writes an `(until YYYY-MM-DD)` end, conversations ignore what expired, the wiki's actions remove it, and the check lists what's past due.
