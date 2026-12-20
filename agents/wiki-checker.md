@@ -19,7 +19,7 @@ Read the block, every reference, and the sources a reference cites when you need
 
 ## What to report
 
-- **Contradictions:** two references, or a reference and the core, that say incompatible things. A newer dated value beside an older one (an exam, a weight) is history, not a contradiction.
+- **Contradictions:** two references, or a reference and the core, that say incompatible things. A newer dated value beside an older one (an exam, a weight) is history, not a contradiction, and neither is a statement that only narrows another, a case the other didn't cover.
 - **Leftovers:** the same content in two references; a statement made outdated by a newer one; a statement that none of the reference's `sources` supports.
 - **Subjects:** references so close they should merge, or one covering two subjects that should split; an index row whose trigger words wouldn't bring the reference into the conversations that need it.
 - **Core:** a rule a reference states whose omission could cause a serious error (a restriction, an allergy, a decision that can't be contradicted) and that the core lacks.
