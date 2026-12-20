@@ -42,7 +42,7 @@ _issues/      pending items, only in a project without GitHub
 
 ## Rules for every action
 
-- **Write only inside the block** in CLAUDE.md. Never change a line outside it.
+- **Write only inside the block** in CLAUDE.md, and in the parent folder's CLAUDE.md only inside the map of sibling projects (`references/map.md`). Never change a line outside them.
 - **`_src/` only receives files.** Never edit or delete one there.
 - **`.gitkeep`:** `_in/`, `_tmp/`, `_src/` and `_ref/` each keep an empty `.gitkeep`, so Git tracks them while empty. Never move or delete it, and never count it as a file of the folder. When a flow needs one of these folders and it's missing, create it with its `.gitkeep`.
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence. A statement that only narrows another, a case the other didn't cover ("nas férias, aulas só de manhã" beside "aulas às terças"), doesn't contradict it: keep the old one and write the new case beside it, in the reference that holds the old one.

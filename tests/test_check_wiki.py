@@ -64,6 +64,24 @@ def build(root, core=3, rows=("a",), refs=None, inbox=(), stamp="current", core_
     open(os.path.join(root, "_ref", "_log.md"), "w").write("- 2026-11-28: wiki criado em [A](a.md).\n")
 
 
+MAP = """# Projetos
+
+<!-- projectist:map-start -->
+## Projetos vizinhos
+
+| Assunto | Pasta |
+|---|---|
+{rows}
+<!-- projectist:map-end -->
+"""
+
+
+def write_map(root, folders):
+    """Write the map of sibling projects in the parent folder's CLAUDE.md, one row per folder."""
+    with open(os.path.join(os.path.dirname(root), "CLAUDE.md"), "w") as f:
+        f.write(MAP.format(rows="\n".join(f"| assunto de {name} | `{name}/` |" for name in folders)))
+
+
 def run(root, *files):
     p = subprocess.run([sys.executable, SCRIPT, root, *files], capture_output=True, text=True)
     return p.returncode, p.stdout
@@ -72,7 +90,9 @@ def run(root, *files):
 class CheckWiki(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.root = self.tmp.name
+        self.root = os.path.join(self.tmp.name, "projeto")
+        os.makedirs(self.root)
+        write_map(self.root, ["projeto"])
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -232,6 +252,31 @@ class CheckWiki(unittest.TestCase):
     def test_no_block(self):
         open(os.path.join(self.root, "CLAUDE.md"), "w").write("# só texto\n")
         self.assertEqual(run(self.root), (1, "CLAUDE.md: no projectist block\n"))
+
+
+    def test_map(self):
+        build(self.root)
+        os.remove(os.path.join(self.tmp.name, "CLAUDE.md"))
+        self.assertEqual(run(self.root), (1, "../CLAUDE.md: no map of sibling projects\n../CLAUDE.md: map has no row for projeto/\n"))
+        for name, closed in (("saude", False), ("receitas", True)):
+            build(os.path.join(self.tmp.name, name))
+            if closed:
+                path = os.path.join(self.tmp.name, name, "CLAUDE.md")
+                text = open(path).read().replace("<!-- projectist:inicio -->", "<!-- projectist:inicio -->\n<!-- projectist:consult closed -->")
+                open(path, "w").write(text)
+        os.makedirs(os.path.join(self.tmp.name, "codigo"))
+        write_map(self.root, ["projeto", "codigo", "receitas", "sumiu"])
+        self.assertEqual(run(self.root), (1, (
+            "../CLAUDE.md: map row points to codigo/, which has no wiki\n"
+            "../CLAUDE.md: map row points to receitas/, whose wiki is closed\n"
+            "../CLAUDE.md: map row points to sumiu/, which has no wiki\n"
+            "../CLAUDE.md: map has no row for saude/\n"
+        )))
+        self.assertEqual(run(self.root, "_ref/a.md"), (0, "wiki ok\n"))
+
+    def test_map_is_not_a_wiki(self):
+        build(self.root)
+        self.assertEqual(run(self.tmp.name), (1, "CLAUDE.md: no projectist block\n"))
 
 
 if __name__ == "__main__":

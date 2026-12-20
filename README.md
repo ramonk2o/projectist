@@ -69,7 +69,7 @@ What holds only until a date ("I'll be in Itupeva the first week of January") is
 
 ### Look into a sibling project
 
-Keep your projects as folders under the same parent folder, and one can read another's wiki. In your recipes project, say **"take into account what's in the Health wiki"**: Claude finds the `Health/` folder beside it, opens only the notes that matter for the request, and names the project and note behind each fact it brings. It never changes the other wiki; what you want to keep comes in through **"save this"**, with where it came from. A wiki can close itself to this: ask Claude to close it, and its block's consult line becomes `closed`.
+Keep your projects as folders under the same parent folder, and one can read another's wiki. In your recipes project, say **"take into account what's in the Health wiki"**: Claude finds the `Health/` folder beside it, opens only the notes that matter for the request, and names the project and note behind each fact it brings. It never changes the other wiki; what you want to keep comes in through **"save this"**, with where it came from. Each new wiki also gets a row in a map of your projects in the parent folder's CLAUDE.md (Claude asks before writing there the first time), so from any project you can ask by subject, **"what do I know about my health?"**, and Claude finds the right one; when a request only touches another project's subject, it offers to look there first. A wiki can close itself to this: ask Claude to close it, and its block's consult line becomes `closed` and its row leaves the map.
 
 ### What a note looks like
 
