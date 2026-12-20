@@ -48,11 +48,12 @@ The wiki speaks your language: it's written in whatever language you answered in
 
 ### Feed it
 
-Material comes in three ways:
+Material comes in four ways:
 
 | You... | Claude... |
 |---|---|
 | drop files in `_in/` (PDFs, notes, transcripts) and say **"digest the files"** | reads them, files what matters under the right subjects, and moves the originals to `_src/` |
+| paste a document (an e-mail, a report) or give a Google Drive or Claude Docs link, and say **"save this"** | keeps the text whole in `_in/` and digests it alone, the same way |
 | say **"save this"** during a conversation | saves the decision, fact or preference you just talked about |
 | ask **"research…"** | searches the web separately, leaves the result in `_tmp/`, and digests it only when you say so |
 

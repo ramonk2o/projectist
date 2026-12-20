@@ -1,6 +1,16 @@
 # Digest
 
-The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run, except when `research.md` brought you here: then digest only the file it moved, and leave the others in `_in/`.
+The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run, except when `research.md` or a pasted or linked document (below) brought you here: then digest only the file it put in `_in/`, leave the others there, and name them in the report.
+
+## A pasted or linked document
+
+Text that came from elsewhere (an e-mail, a report, someone's message), pasted in the conversation or given as a link, is a document, whatever the user called it ("salva isso", "digere isso"). The user's own words stating something are a save (`save.md`). When you can't tell, take it as a document and say so in the report.
+
+- **A link:** open it only with a session tool that returns the document whole (Google Drive, Claude Docs). Without one, or when the tool returns only part of it, write nothing: ask for the file in `_in/` or the text pasted in the conversation, and stop.
+- **Write it** to `_in/<slug>.md`, a short lowercase slug of what it is (`email-orientadora`), adding `-2`, `-3` when the name exists: the text whole, as pasted or as the tool returned it, with nothing added, cut or summarized.
+- **Digest that file alone** with the steps below. Its log line says it was pasted, or gives the link.
+
+## Steps
 
 1. **List `_in/`.** When it's empty, say so and stop. Read each file. A file you can't read stays in `_in/`, named in the report.
 2. **Drop copies.** Compare each file's `shasum -a 256` with those of the files in `_src/`. One that matches is a copy of that original: delete it from `_in/`, take it no further, and name the `_src/` file it copies in the report, without a log line. When no file is left, go to the report. A file that differs follows the steps below, even when its name is the same.
@@ -13,4 +23,4 @@ The user asked to process what is in `_in/` ("digere os arquivos"). Everything t
 9. **Check** the references you changed: run `check_wiki.py`, in the `scripts/` folder beside this skill's SKILL.md (`../scripts/check_wiki.py` from here), with `python3`, the project folder and each changed reference as `_ref/name.md`. Fix what it reports in files you wrote in this run; for anything else, propose a fix and change it only on the user's yes. A file left in `_in/` in step 1 is already in the report.
 10. **Look for gaps:** each mark you wrote in step 6, and anything else the material cites that the wiki doesn't have (an October report mentioned in an exam, an attachment that didn't come). Offer them as pending items (`pending.md`, One item per missing thing). When something that came in is what an open pending item was waiting for, close it (`pending.md`, Closing).
 11. **Core:** propose what meets the core criterion, each as a core item linking to the reference you wrote it in, and, when they would pass 10 items, which ones leave (SKILL.md, Core).
-12. **Report** in a short list: what came in, each copy dropped with the original it copies, which references were created or updated, the check's findings, the conflicts waiting for an answer, the core proposals, the marks written, the expired lines removed, the gaps offered and the pending items closed.
+12. **Report** in a short list: what came in, each copy dropped with the original it copies, which references were created or updated, the check's findings, the conflicts waiting for an answer, the core proposals, the marks written, the expired lines removed, the gaps offered, the pending items closed, the files left in `_in/`, and a pasted text taken as a document in doubt.
