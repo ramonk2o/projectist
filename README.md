@@ -107,6 +107,7 @@ What to expect:
 - **When there's something to do** and you want to, or as soon as you ask it to plan ("help me plan…"), it plans with you in short rounds of decisions. Each comes with a recommendation and its reason, and a plain **"ok"** accepts them all. The plan fits the situation: a single next step, a fuller plan, or small experiments to try.
 - It **researches only when you ask**, or when you accept its offer.
 - **In a project with a wiki**, it offers at the end to save what became clear, decided or planned, so next time you pick up where you left off.
+- It **brings in another project's context** when you ask for it ("take into account what's in the Health wiki"), and when the map of your projects points to one that touches the subject, it asks you first.
 
 `think` is not a therapist. On signs of risk to life, it stops and points you to human help (in Brazil, CVV at 188). It doesn't diagnose or treat.
 
