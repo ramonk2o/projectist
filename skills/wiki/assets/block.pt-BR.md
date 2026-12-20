@@ -1,6 +1,7 @@
 <!-- projectist:inicio -->
 <!-- projectist:idioma LANGUAGE -->
 <!-- projectist:format 4 -->
+<!-- projectist:consult open -->
 OPENING
 
 ## Núcleo (sempre vale)

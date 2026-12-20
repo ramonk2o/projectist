@@ -4,6 +4,8 @@ A wiki's format is the number in its block's `<!-- projectist:format N -->` line
 
 Each entry says what changed, how to recognize a wiki that doesn't have it yet, what the update (`update.md`) does, and whether that update moves content: yes when it moves or rewrites text the wiki holds, no when it only adds a folder or replaces text that came from a block template. The update starts its judge only when an entry it applied says yes.
 
+The consult line (`<!-- projectist:consult open -->`, `consult.md`) is no format: a block without it is open to sibling projects, as one with `open` is, so no update adds it and the format number stays.
+
 ## Format 1
 
 - **What changed:** working files (research by any skill, prototypes, downloaded files, drafts) go to `_tmp/`, and the block's last paragraph says so.

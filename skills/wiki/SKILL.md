@@ -38,6 +38,7 @@ _issues/      pending items, only in a project without GitHub
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
 | see the open pending items ("o que tá pendente?") | `references/pending.md`, Listing |
 | research something for the project ("pesquisa…") | `references/research.md` |
+| consult a sibling project's wiki ("considera o que está no wiki de Saude"), or close this wiki to that | `references/consult.md` |
 
 ## Rules for every action
 
