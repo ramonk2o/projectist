@@ -12,6 +12,7 @@ applied to how the skills behave.
 
 - wiki: a document pasted in the conversation or given as a link (an e-mail, a report, someone's message) is written whole to `_in/` and digested alone, so its original stays in `_src/`, instead of being saved as a conversation note; the user's own words are still saved, and in doubt it is taken as a document and the report says so. A link is opened only with a tool that returns the document whole (Google Drive, Claude Docs); otherwise nothing is written and the wiki asks for the file or the pasted text. Other files waiting in `_in/` stay there and are named in the report, after research too.
 - wiki: "o que tá pendente?" lists the open pending items in the conversation, oldest first, from `_issues/` and the project's open GitHub issues, each with its date and link or path; nothing is written or closed.
+- wiki: "considera o que está no wiki de Saude" consults a sibling project's wiki, a folder with a wiki under the same parent, found by its name: it reads only the references that matter for the request, applies the sibling's core items that touch it, names the project and reference after each fact, and never writes there; a fact is kept here only through "salva isso", with its origin. A new wiki's block has a consult line, `open`, that the user can have set to `closed` to keep siblings out; a block without it is open, so the format doesn't change.
 
 ### Changed
 

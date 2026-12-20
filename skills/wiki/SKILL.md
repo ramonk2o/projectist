@@ -1,6 +1,6 @@
 ---
 name: wiki
-description: "Keeps a project's wiki: short references by subject in _ref/, indexed in CLAUDE.md. Creates it, saves what was said, digests files in _in/, researches, notes and lists pending items, checks it. E.g. 'salva isso', 'digere os arquivos', 'anota que falta o exame', 'o que tá pendente?', 'checa o wiki'."
+description: "Keeps a project's wiki of short references indexed in CLAUDE.md: creates it, saves, digests _in/, researches, notes and lists pending items, checks it, reads a sibling's wiki. E.g. 'salva isso', 'digere os arquivos', 'anota que falta o exame', 'o que tá pendente?', 'considera o wiki de Saude'."
 ---
 
 # Wiki
@@ -38,6 +38,7 @@ _issues/      pending items, only in a project without GitHub
 | note a pending item ("anota aí que falta o exame") | `references/pending.md` |
 | see the open pending items ("o que tá pendente?") | `references/pending.md`, Listing |
 | research something for the project ("pesquisa…") | `references/research.md` |
+| consult a sibling project's wiki ("considera o que está no wiki de Saude"), or close this wiki to that | `references/consult.md` |
 
 ## Rules for every action
 

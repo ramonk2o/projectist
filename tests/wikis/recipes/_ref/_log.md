@@ -1,0 +1,2 @@
+- 2026-12-01: wiki created.
+- 2026-12-01: weekday snacks saved in [Snacks](snacks.md).

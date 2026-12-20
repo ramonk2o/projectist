@@ -67,6 +67,10 @@ What holds only until a date ("I'll be in Itupeva the first week of January") is
 - **"check the wiki"** runs a full check: a script looks for broken links, missing pieces and notes past their end date, and a separate reviewer that reads only the wiki (not your conversation) suggests what to merge, split, fix or fill in.
 - **"update the wiki"** brings a wiki made with an older version of projectist up to the current format. Claude copies the wiki to `_tmp/` first, and when the update moves content between files, a separate reviewer compares before and after, so nothing is lost; if something still is, the copy goes back.
 
+### Look into a sibling project
+
+Keep your projects as folders under the same parent folder, and one can read another's wiki. In your recipes project, say **"take into account what's in the Health wiki"**: Claude finds the `Health/` folder beside it, opens only the notes that matter for the request, and names the project and note behind each fact it brings. It never changes the other wiki; what you want to keep comes in through **"save this"**, with where it came from. A wiki can close itself to this: ask Claude to close it, and its block's consult line becomes `closed`.
+
 ### What a note looks like
 
 ```markdown
