@@ -106,13 +106,12 @@ def check_map(root):
     claude = os.path.join(parent, "CLAUDE.md")
     text = open(claude, encoding="utf-8").read() if os.path.isfile(claude) else ""
     found, rows = [], []
-    if MAP_START in text and MAP_END in text:
+    has_map = MAP_START in text and MAP_END in text
+    if has_map:
         for line in text.split(MAP_START, 1)[1].split(MAP_END, 1)[0].splitlines():
             match = MAP_ROW.match(line.strip())
             if match:
                 rows.append(match.group(1))
-    else:
-        found.append("../CLAUDE.md: no map of sibling projects")
     for name in rows:
         state = wiki_state(os.path.join(parent, name))
         if state is None:
@@ -122,6 +121,8 @@ def check_map(root):
     for name in sorted(os.listdir(parent)):
         if os.path.isdir(os.path.join(parent, name)) and name not in rows and wiki_state(os.path.join(parent, name)) == "open":
             found.append(f"../CLAUDE.md: map has no row for {name}/")
+    if found and not has_map:
+        found.insert(0, "../CLAUDE.md: no map of sibling projects")
     return found
 
 

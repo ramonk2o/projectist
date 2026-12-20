@@ -258,6 +258,11 @@ class CheckWiki(unittest.TestCase):
         build(self.root)
         os.remove(os.path.join(self.tmp.name, "CLAUDE.md"))
         self.assertEqual(run(self.root), (1, "../CLAUDE.md: no map of sibling projects\n../CLAUDE.md: map has no row for projeto/\n"))
+        path = os.path.join(self.root, "CLAUDE.md")
+        text = open(path).read().replace("<!-- projectist:inicio -->", "<!-- projectist:inicio -->\n<!-- projectist:consult closed -->")
+        open(path, "w").write(text)
+        self.assertEqual(run(self.root), (0, "wiki ok\n"))
+        build(self.root)
         for name, closed in (("saude", False), ("receitas", True)):
             build(os.path.join(self.tmp.name, name))
             if closed:

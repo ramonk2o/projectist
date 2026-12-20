@@ -24,5 +24,5 @@ A row's subject is the words a conversation would use for the project, as in an 
 
 ## Writing to it
 
-- **Adding a row:** when the parent's CLAUDE.md has no map, ask first, in one sentence naming that file, whether to add one so the projects beside this one find it by subject. On a yes, add the map at the end of that file, after a blank line, or create the file with only the map. On a no, write nothing there and say this wiki stays out of the map. When the map exists, add the row without asking.
+- **Adding a row:** when the parent's CLAUDE.md has no map, ask first, in one sentence naming that file, whether to add one so the projects beside this one find it by subject. On a yes, add the map at the end of that file, after a blank line, or create the file with only the map. On a no, write nothing there and say this wiki stays out of the map; only a check asks again. When the map exists, add the row without asking.
 - **Removing a row:** remove only the row; the map stays, even empty.

@@ -107,4 +107,4 @@ One reference per subject, never per source. When the difference matters, separa
 
 ## Before reporting
 
-Reread what you wrote against the rules above: every new statement traces to a listed source, each touched reference is in the index with a trigger row, nothing outside the block changed, and the log has the event. Fix what fails, then report.
+Reread what you wrote against the rules above: every new statement traces to a listed source, each touched reference is in the index with a trigger row, nothing outside the block, or the parent's map, changed, and the log has the event. Fix what fails, then report.
