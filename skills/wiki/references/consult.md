@@ -12,7 +12,7 @@ The user asks for another project's context from inside this one, by its name ("
 1. Read the sibling's block. When it has the line `<!-- projectist:consult closed -->`, use nothing from its block and read nothing else there: say the project is closed to consultation from other projects, and answer from this wiki alone.
 2. Read only the references whose index rows match the request, with paths relative to the sibling's folder. Skip each line and core item whose `until` date is before today, leaving it in place.
 3. Apply the sibling's core items that touch the request, as a conversation in that project would.
-4. Read this wiki's references for the request too, as its index says: the answer weighs both projects.
+4. When this project has a wiki, read its references for the request too, as its index says: the answer weighs both projects.
 
 ## Answering
 
