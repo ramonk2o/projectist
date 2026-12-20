@@ -29,7 +29,7 @@ When digestion or a save brings what an open item was waiting for (read the open
 
 ## Listing
 
-When the user asks what's pending ("o que tá pendente?"), list the open items in the conversation, oldest first, one line each: its title, the day it was created and its link (an issue) or its path (a file in `_issues/`). Read the open files in `_issues/` and, when the project has GitHub, `gh issue list --state open --limit 500`; if `gh auth status` fails, say so and list what `_issues/` holds. With no open item, say so in one line. Write nothing, not even a log line, and close nothing.
+When the user asks what's pending ("o que tá pendente?"), list the open items in the conversation, in one list oldest first whichever place they are in, one line each: its title, the day it was created and its link (an issue) or its path (a file in `_issues/`). Read the open files in `_issues/` and, when the project has GitHub, `gh issue list --state open --limit 500`; if `gh auth status` fails, say so and list what `_issues/` holds. With no open item, say so in one line. Write nothing, not even a log line, and close nothing.
 
 ## Moving to GitHub
 
