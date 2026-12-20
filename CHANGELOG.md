@@ -17,6 +17,7 @@ applied to how the skills behave.
 
 - wiki: a digest no longer writes what a document doesn't state for sure ("a confirmar", "talvez") as a statement: it offers it as a pending item with the question that confirms it, and offers each contradiction still waiting for an answer the same way, so neither is lost when the conversation ends. A date the document gives relative to itself ("até o fim do ano") is counted from the document's own date, not today.
 - wiki: before writing, save and digest search every reference for the key words of what they write, not only the subject's reference, so a contradiction stated elsewhere is shown as a conflict. A statement that only narrows another, a case it didn't cover ("nas férias, aulas só de manhã" beside "aulas às terças"), isn't a conflict: the old one stays, with the new case beside it; the check no longer reports it as a contradiction.
+- wiki: "atualiza o wiki" starts the `update-judge` only when a format change it applied moves content (formats 2 and 3), saving its time and tokens when the update only replaces the block's last paragraph or adds `_tmp/`; the report says when the judge didn't run.
 
 ### Fixed
 
