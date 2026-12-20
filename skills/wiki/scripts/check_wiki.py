@@ -17,6 +17,9 @@ a reference was deleted on purpose. The current format is the last
 "## Format N" heading of references/format-changes.md; a block without a
 format line is format 0.
 From format 3, each core item links to a reference in _ref/.
+Without references, the map in the parent folder's CLAUDE.md (between its own
+markers) is checked too: each sibling folder whose wiki is open needs a row,
+and each row's folder needs an open wiki.
 Exit code: 0 when nothing is found, 1 when something is, 2 on bad usage.
 """
 import os
@@ -25,6 +28,9 @@ import sys
 from datetime import date
 
 START, END = "<!-- projectist:inicio -->", "<!-- projectist:fim -->"
+MAP_START, MAP_END = "<!-- projectist:map-start -->", "<!-- projectist:map-end -->"
+CLOSED = "<!-- projectist:consult closed -->"
+MAP_ROW = re.compile(r"^\|.*\|\s*`([^`/]+)/?`\s*\|\s*$")
 MAX_REF_LINES, MAX_CORE = 120, 10
 CORE_LINKS = 3  # the format from which each core item links to its reference
 FOLDERS = ("_in", "_tmp", "_src", "_ref")
@@ -83,6 +89,41 @@ def see_also(text):
         if line.strip().startswith("See also"):
             targets |= {os.path.normpath(os.path.join("_ref", t)) for t in links(line)}
     return targets
+
+
+def wiki_state(folder):
+    """None when the folder has no wiki, else "open" or "closed"."""
+    claude = os.path.join(folder, "CLAUDE.md")
+    text = open(claude, encoding="utf-8").read() if os.path.isfile(claude) else ""
+    if START not in text or END not in text:
+        return None
+    return "closed" if CLOSED in text.split(START, 1)[1].split(END, 1)[0] else "open"
+
+
+def check_map(root):
+    """What is wrong with the map of sibling projects in the parent folder's CLAUDE.md."""
+    parent = os.path.dirname(os.path.abspath(root))
+    claude = os.path.join(parent, "CLAUDE.md")
+    text = open(claude, encoding="utf-8").read() if os.path.isfile(claude) else ""
+    found, rows = [], []
+    has_map = MAP_START in text and MAP_END in text
+    if has_map:
+        for line in text.split(MAP_START, 1)[1].split(MAP_END, 1)[0].splitlines():
+            match = MAP_ROW.match(line.strip())
+            if match:
+                rows.append(match.group(1))
+    for name in rows:
+        state = wiki_state(os.path.join(parent, name))
+        if state is None:
+            found.append(f"../CLAUDE.md: map row points to {name}/, which has no wiki")
+        elif state == "closed":
+            found.append(f"../CLAUDE.md: map row points to {name}/, whose wiki is closed")
+    for name in sorted(os.listdir(parent)):
+        if os.path.isdir(os.path.join(parent, name)) and name not in rows and wiki_state(os.path.join(parent, name)) == "open":
+            found.append(f"../CLAUDE.md: map has no row for {name}/")
+    if found and not has_map:
+        found.insert(0, "../CLAUDE.md: no map of sibling projects")
+    return found
 
 
 def main(argv):
@@ -196,6 +237,9 @@ def main(argv):
         for name in sorted(os.listdir(in_dir)):
             if name not in IGNORED:
                 found.append(f"_in/{name}: not digested")
+
+    if not only:
+        found += check_map(root)
 
     for line in found:
         print(line)

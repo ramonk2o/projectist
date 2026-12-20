@@ -8,4 +8,5 @@
 
    Keep the two markers, the form of the language line, the format and consult lines as they are, `YYYY-mm-dd` and the order of the sections. The core and the index start empty.
 4. Add the block at the end of the project's CLAUDE.md, after a blank line, or create CLAUDE.md with only the block.
-5. Tell the user what you created, in a short list, and how the wiki grows: files dropped in `_in/` or documents pasted in the conversation, both digested, and "salva isso" for what is said.
+5. Add the wiki's row to the map in the parent folder's CLAUDE.md, as `map.md` says. When that needs the user's yes, ask it at the end of the report below, and add the row on the yes.
+6. Tell the user what you created, in a short list, and how the wiki grows: files dropped in `_in/` or documents pasted in the conversation, both digested, and "salva isso" for what is said.

@@ -20,7 +20,7 @@ _issues/      pending items, only in a project without GitHub
 
 ## Before any action
 
-1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked once the user answers.
+1. Read the project's CLAUDE.md. If it has no block between `<!-- projectist:inicio -->` and `<!-- projectist:fim -->`, create the wiki first (`references/create.md`), then go on with the action asked once the user answers; a consult of a sibling (`references/consult.md`) needs no wiki here: without one, skip the steps below and talk in the user's language.
 2. Read the block. Its language line gives the wiki's language: write every file and talk to the user in it, even when a source arrives in another language.
 3. Read the references the action will touch.
 4. Unless the user only asks to see the pending items, if `_issues/` has open items, `git remote -v` shows GitHub and the log has no `_issues/ → GitHub` line, offer to move them (`references/pending.md`, Moving to GitHub).
@@ -42,7 +42,7 @@ _issues/      pending items, only in a project without GitHub
 
 ## Rules for every action
 
-- **Write only inside the block** in CLAUDE.md. Never change a line outside it.
+- **Write only inside the block** in CLAUDE.md, and in the parent folder's CLAUDE.md only inside the map of sibling projects (`references/map.md`). Never change a line outside them.
 - **`_src/` only receives files.** Never edit or delete one there.
 - **`.gitkeep`:** `_in/`, `_tmp/`, `_src/` and `_ref/` each keep an empty `.gitkeep`, so Git tracks them while empty. Never move or delete it, and never count it as a file of the folder. When a flow needs one of these folders and it's missing, create it with its `.gitkeep`.
 - **Conflicts:** when something new contradicts a reference, show both versions with their sources and ask which holds, unless the user already said the old one changed. Never overwrite in silence. A statement that only narrows another, a case the other didn't cover ("nas férias, aulas só de manhã" beside "aulas às terças"), doesn't contradict it: keep the old one and write the new case beside it, in the reference that holds the old one.
@@ -107,4 +107,4 @@ One reference per subject, never per source. When the difference matters, separa
 
 ## Before reporting
 
-Reread what you wrote against the rules above: every new statement traces to a listed source, each touched reference is in the index with a trigger row, nothing outside the block changed, and the log has the event. Fix what fails, then report.
+Reread what you wrote against the rules above: every new statement traces to a listed source, each touched reference is in the index with a trigger row, nothing outside the block, or the parent's map, changed, and the log has the event. Fix what fails, then report.
