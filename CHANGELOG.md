@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
+Wikis talk to their siblings: a project can consult a sibling project's wiki, and a map in the parent folder finds it by subject; pasted documents are digested whole, and pending items can be listed.
+
 ### Added
 
 - wiki: a document pasted in the conversation or given as a link (an e-mail, a report, someone's message) is written whole to `_in/` and digested alone, so its original stays in `_src/`, instead of being saved as a conversation note; the user's own words are still saved, and in doubt it is taken as a document and the report says so. A link is opened only with a tool that returns the document whole (Google Drive, Claude Docs); otherwise nothing is written and the wiki asks for the file or the pasted text. Other files waiting in `_in/` stay there and are named in the report, after research too.
