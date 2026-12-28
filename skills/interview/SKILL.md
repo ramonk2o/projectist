@@ -5,7 +5,7 @@ description: "Interviews the user on a topic, for a goal, in short rounds of que
 
 # Interview
 
-Learns from the user, by asking, what Claude will need to know for a goal, and keeps it in the project's wiki. Only the user starts an interview: never offer one. Thinking a situation through belongs to `think`; the wiki's files are written only through the flows of `wiki`.
+Learns from the user, by asking, what Claude will need to know for a goal, and keeps it in the project's wiki. Thinking a situation through belongs to `think`; the wiki's files are written only through the flows of `wiki`.
 
 ## Before the first question
 
@@ -13,7 +13,7 @@ Learns from the user, by asking, what Claude will need to know for a goal, and k
 2. **Goal:** what the answers will serve. Take the user's; when they gave none, deduce it from the project, and ask only when nothing suggests one.
 3. **Known:** read every reference that touches the topic.
 4. **List:** write the few items the goal needs, at most 8. An item stays only if different answers would change what you later suggest or do, and if the wiki doesn't answer it. When none stays, say so and stop.
-5. **Open:** state the goal in one sentence and show the list, saying that each round is saved in the wiki, when there is one, and that the user can cut, add, skip or stop at any time. When one document the user likely has would answer much of it (an org chart, a contract), ask for it and wait: digest it (`../wiki/references/digest.md`, A pasted or linked document), or only read it when there is no wiki, and take what it answers off the list. Otherwise send the first round in the same message.
+5. **Open:** state the goal in one sentence and show the list, saying that each round is saved in the wiki, when there is one, and that the user can cut, add, skip or stop at any time. When one document the user likely has would answer much of it (an org chart, a contract), ask for it, pasted, as a link or as a file in `_in/`, and wait: digest that document alone (`../wiki/references/digest.md`), or only read it when there is no wiki, and take what it answers off the list. Otherwise send the first round in the same message.
 
 ## Each round
 
@@ -26,8 +26,8 @@ Ask 3 or 4 questions, fewer only when fewer items are left, starting with those 
 
 When the answers arrive (without a wiki, skip steps 1 and 2):
 
-1. **Impressions about people** (who has influence or really decides, who is hard to deal with) are the user's view, not facts. When the first one comes, save the rest of the round, hold the whole statement it is in, and open the next message by warning that others may read the project's folder and asking whether impressions go in. The answer holds for the whole interview. On a yes, save them under their own heading, as the user's view, with the date. On a no, or with no answer, leave them out of both the reference and the note in `_src/`, still use them in this conversation, and say at the end that they weren't saved.
-2. **Save** the round without asking, as `../wiki/references/save.md` says: "isso" is every answer of the round and any remark in passing that serves the goal. Keep the core proposals and pending items, from here or from a digested document, for the end. An "I don't know" gets the missing mark, without insisting.
+1. **Impressions about people** (who has influence or really decides, who is hard to deal with) are the user's view, not facts. When the first one comes, save the rest of the round, hold the whole statement it is in, and open the next message by warning that others may read the project's folder and asking whether impressions go in; when that message's round uses the multiple-choice tool, this is its first question, warning included. The answer holds for the whole interview. On a yes, save them under their own heading, as the user's view, with the date. On a no, or with no answer, leave them out of both the reference and the note in `_src/`, still use them in this conversation, and say at the end that they weren't saved.
+2. **Save** the round without asking, as `../wiki/references/save.md` says: "isso" is every answer of the round and any remark in passing that serves the goal. Keep the core proposals and pending items, from here or from a digested document, for the end. Don't insist on an "I don't know". An answer that contradicts the wiki, or needs an end date, is held while the rest is saved, and its question opens the next message, or comes before the ending when no round is left.
 3. **Update the list:** take off what was answered or skipped, and add an item only when an answer shows the goal needs it.
 4. **Go on:** say in one line what was saved, in place of the save's report, naming any old version replaced, and what is still missing, then send the next round.
 

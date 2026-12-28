@@ -1,6 +1,6 @@
 # Digest
 
-The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run, except when `research.md` or a pasted or linked document (below) brought you here: then digest only the file it put in `_in/`, leave the others there, and name them in the report.
+The user asked to process what is in `_in/` ("digere os arquivos"). Everything there is digested in one run, except when `research.md`, an interview (the `interview` skill) or a pasted or linked document (below) brought you here: then digest only the file it brought to `_in/`, leave the others there, and name them in the report.
 
 ## A pasted or linked document
 
