@@ -1,13 +1,14 @@
 # projectist
 
-**Give Claude a memory for your project, and someone to think things through with.**
+**Give Claude a memory for your project, let it interview you to fill it, and think things through together.**
 
 projectist is a plugin for [Claude Code](https://claude.com/claude-code). It works on any kind of project, not just code: your health, a class you teach, a research topic, a book, a move abroad, a small business.
 
-It does two things:
+It does three things:
 
 - 📚 **`wiki`** keeps what matters about the project in short notes, one per subject, so Claude remembers it next time without rereading everything.
 - 🧭 **`think`** helps you think a situation through in a calm conversation that listens more than it talks, and makes a plan with you when you ask or when there's something to do.
+- 🎤 **`interview`** asks you about a topic in short rounds and keeps your answers in the wiki, so Claude knows them when you need them.
 
 ## Why
 
@@ -110,6 +111,23 @@ What to expect:
 - It **brings in another project's context** when you ask for it ("take into account what's in the Health wiki"), and when the map of your projects points to one that touches the subject, it asks you first.
 
 `think` is not a therapist. On signs of risk to life, it stops and points you to human help (in Brazil, CVV at 188). It doesn't diagnose or treat.
+
+## Interview
+
+Some of what Claude needs to know is only in your head. Ask it to interview you:
+
+> Interview me about travel, so you know what to suggest when I'm planning a trip.
+
+or call it directly with `/projectist:interview`. It never starts an interview on its own.
+
+What to expect:
+
+- It **reads your notes first** and doesn't ask what they already answer.
+- It **shows the goal and a short list** of what it needs to know. You can cut or add items, skip a question, or stop at any time.
+- It asks **3 or 4 questions at a time**: multiple choice for tastes and choices, open questions for facts only you know. Your answers shape the next round.
+- If a **document** may already answer part of it, like an org chart, it asks for that first.
+- It **saves after each round** in the wiki. Before saving your impressions about people, it warns you once that others may read the folder, and you decide whether they go in.
+- **Without a wiki**, it offers to create one. If you say no, it still interviews you and ends with a summary in the conversation.
 
 ## An example
 

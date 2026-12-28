@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+### Added
+
+- interview: a new skill that interviews you on a topic, for a goal ("me entrevista sobre viagens"). It reads the wiki first, shows a short list of what it needs to know, asks in rounds of 3 or 4 questions that build on your answers, and saves each round in the wiki. Before saving impressions about people, it warns that others may read the folder and asks whether they go in. Without a wiki, it offers to create one, or ends with a summary in the conversation. It starts only when you ask.
+
 ## [0.6.0] - 2026-12-21
 
 Wikis talk to their siblings: a project can consult a sibling project's wiki, and a map in the parent folder finds it by subject; pasted documents are digested whole, and pending items can be listed.
