@@ -1,6 +1,6 @@
 # projectist
 
-A plugin that keeps any project's context in short reference files, indexed in CLAUDE.md, and helps think a situation through, for people who want richer conversations inside a project without bloating the context.
+A plugin that keeps any project's context in short reference files, indexed in CLAUDE.md, interviews the user to fill them, and helps think a situation through, for people who want richer conversations inside a project without bloating the context.
 
 ## Maintenance with sensei
 
