@@ -24,16 +24,16 @@ Ask 3 or 4 questions, fewer only when fewer items are left, starting with those 
 - **Assume nothing the user didn't say happened:** "teve algo que deu errado?", not "o que deu errado?".
 - When the session has a tool for multiple-choice questions, use it for a round with only those, and prefer rounds of a single type, so it can be used. A round with an open question goes whole as numbered text.
 
-When the answers arrive:
+When the answers arrive (without a wiki, skip steps 1 and 2):
 
 1. **Impressions about people** (who has influence or really decides, who is hard to deal with) are the user's view, not facts. When the first one comes, save the rest of the round, hold the whole statement it is in, and open the next message by warning that others may read the project's folder and asking whether impressions go in. The answer holds for the whole interview. On a yes, save them under their own heading, as the user's view, with the date. On a no, or with no answer, leave them out of both the reference and the note in `_src/`, still use them in this conversation, and say at the end that they weren't saved.
 2. **Save** the round without asking, as `../wiki/references/save.md` says: "isso" is every answer of the round and any remark in passing that serves the goal. Keep the core proposals and pending items, from here or from a digested document, for the end. An "I don't know" gets the missing mark, without insisting.
 3. **Update the list:** take off what was answered or skipped, and add an item only when an answer shows the goal needs it.
-4. **Go on:** say in one line what was saved and what is still missing, then send the next round.
+4. **Go on:** say in one line what was saved, in place of the save's report, naming any old version replaced, and what is still missing, then send the next round.
 
 ## Ending
 
-End when the list is empty, when what is left would change nothing, or when the user stops. Then give a short summary: what you learned, what it changes in what you'll suggest or do, what stayed missing, and the core proposals and pending items kept for the end. Without a wiki, the summary holds all the answers, since nothing else keeps them.
+End when the list is empty, when what is left would change nothing, or when the user stops. Then give a short summary: what you learned, what it changes in what you'll suggest or do, and what stayed missing. Then offer the core proposals and pending items kept for the end, each written only on a yes. Without a wiki, the summary holds all the answers, since nothing else keeps them.
 
 ## Before sending a round
 
