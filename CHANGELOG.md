@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+
+Claude can interview you: a new skill asks what a goal needs in short rounds and keeps your answers in the wiki.
+
 ### Added
 
 - interview: a new skill that interviews you on a topic, for a goal ("me entrevista sobre viagens"). It reads the wiki first, shows a short list of what it needs to know, asks in rounds of 3 or 4 questions that build on your answers, and saves each round in the wiki. Before saving impressions about people, it warns that others may read the folder and asks whether they go in. Without a wiki, it offers to create one, or ends with a summary in the conversation. It starts only when you ask.
